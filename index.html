@@ -4,743 +4,246 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unicorn Marketers - Marketing Scorecards</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <style>
     :root {
-      --brand-primary: #2483C4;
-      --brand-primary-light: #4DA3E0;
-      --brand-primary-glow: rgba(36, 131, 196, 0.15);
-      --navy-dark: #191E28;
-      --navy-surface: #1f2533;
-      --cyan-accent: #00aae9;
-      --success: #28c840;
-      --error: #ff5f57;
-      --warning: #febc2e;
-      --white: #ffffff;
-      --text-primary: #191E28;
-      --text-muted: #9ca3af;
-      --text-secondary: #555e6b;
-      --bg-light: #f3fbff;
-      --bg-page: #f8fafb;
-      --card-border: rgba(25, 30, 40, 0.08);
-      --card-border-hover: rgba(25, 30, 40, 0.16);
+      --navy: #191e28; --steel: #546787; --muted: #4d5b72; --blue: #2483c4; --blue-dk: #1c6ea8;
+      --cyan: #00ACE9; --off: #f9f9f9; --ice: #f0fbff; --ice-2: #e8f6ff; --line: #cae8f2; --sky: #abe5fa; --hair: #e3ebf1;
+      --r-card: 16px; --r-btn: 6px;
+      --shadow-soft: 0 1px 2px rgba(25,30,40,.04), 0 12px 32px -12px rgba(25,30,40,.14);
+      --shadow-lift: 0 2px 4px rgba(25,30,40,.05), 0 28px 60px -24px rgba(25,30,40,.28);
+      /* legacy names used by inline styles, remapped for the light theme */
+      --brand-primary: #2483c4; --brand-primary-light: #2483c4; --brand-primary-glow: rgba(36,131,196,.12);
+      --navy-dark: #191e28; --navy-surface: #1f2533; --cyan-accent: #00ACE9;
+      --success: #12a150; --error: #e5484d; --warning: #d98a00; --white: #ffffff;
+      --text-primary: #191e28; --text-muted: #7c8aa0; --text-secondary: #4d5b72;
+      --bg-light: #f0fbff; --bg-page: #ffffff; --card-border: #e3ebf1; --card-border-hover: #cae8f2;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { font-family: 'Montserrat', 'Gotham', Arial, sans-serif; background: #fff; color: var(--navy); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 
-    /* ===== TAB BAR ===== */
-    .tab-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--navy-dark);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .tab-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background: rgba(255,255,255,0.08);
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 10px;
-      padding: 9px 36px 9px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      min-width: 160px;
-    }
-    .tab-select:hover {
-      background-color: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.25);
-    }
-    .tab-select:focus {
-      outline: none;
-      border-color: var(--brand-primary);
-      box-shadow: 0 0 0 2px rgba(36,131,196,0.3);
-    }
-    .tab-select option {
-      background: var(--navy-dark);
-      color: var(--white);
-      padding: 8px;
-    }
-    .tab-bar-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-      letter-spacing: 0.3px;
-    }
-    @media (max-width: 600px) {
-      .tab-bar { flex-direction: column; gap: 6px; }
-      .tab-bar-label { display: none; }
-      .tab-select { width: 100%; min-width: unset; }
-    }
-
-    /* ===== TAB CONTENT ===== */
+    /* NAV */
+    .tab-bar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hair); padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo { height: 38px; width: auto; display: block; }
+    .brand-mark { font-weight: 900; font-size: 17px; letter-spacing: -.3px; color: var(--navy); }
+    .brand-mark span { color: var(--blue); }
+    .tab-bar-label { font-size: 11px; color: var(--steel); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+    .tab-select { appearance: none; -webkit-appearance: none; background-color: #fff; color: var(--navy); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 40px 9px 18px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all .2s ease; min-width: 190px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232483c4' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; box-shadow: var(--shadow-soft); }
+    .tab-select:hover { border-color: var(--blue); }
+    .tab-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,131,196,.18); }
+    @media (max-width: 600px) { .tab-bar { padding: 10px 16px; } .tab-bar-label { display: none; } .tab-select { min-width: 150px; } }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* ===== HERO ===== */
-    .hero {
-      background: var(--navy-dark);
-      padding: 48px 24px 56px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -40%;
-      right: -15%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--brand-primary-glow) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -30%;
-      left: -10%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(0, 170, 233, 0.06) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(36, 131, 196, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(36, 131, 196, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    .hero-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(36, 131, 196, 0.12);
-      border: 1px solid rgba(36, 131, 196, 0.25);
-      color: var(--brand-primary-light);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 800;
-      color: var(--white);
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
-    .hero h1 span { color: var(--brand-primary-light); }
-    .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 16px;
-      margin-bottom: 36px;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .l90-hero .hero-stats {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .hero-stat {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .hero-stat:hover {
-      transform: translateY(-2px);
-      border-color: rgba(36, 131, 196, 0.3);
-    }
-    .hero-stat-value {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--brand-primary-light);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .hero-stat-value.green { color: var(--success); }
-    .hero-stat-value.cyan { color: var(--cyan-accent); }
-    .hero-stat-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .hero-stat-change {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-    .hero-stat-change.up { background: rgba(40, 200, 64, 0.15); color: #28c840; }
-    .hero-stat-change.down { background: rgba(255, 95, 87, 0.15); color: #ff5f57; }
-    .hero-stat-change.flat { background: rgba(156, 163, 175, 0.15); color: #9ca3af; }
+    /* HERO */
+    .hero { background: linear-gradient(180deg, var(--ice-2) 0%, var(--ice) 45%, #fff 100%); padding: 64px 24px 72px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -220px; right: -120px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(171,229,250,.55) 0%, transparent 68%); border-radius: 50%; }
+    .hero::after { content: ''; position: absolute; bottom: -260px; left: -140px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(36,131,196,.10) 0%, transparent 70%); border-radius: 50%; }
+    .hero-grid { display: none; }
+    .l90-hero { background: linear-gradient(180deg, var(--ice-2) 0%, var(--ice) 45%, #fff 100%); }
+    .hero-content { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; text-align: center; }
+    .badge { display: inline-block; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 1.68px; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 18px; background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow-soft); }
+    .hero h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 900; color: var(--navy); margin-bottom: 12px; line-height: 1.08; letter-spacing: -1.04px; }
+    .hero h1 span { color: var(--blue); }
+    .hero-subtitle { color: var(--muted); font-size: 18px; margin: 0 auto 40px; max-width: 720px; }
+    .hero-stats { display: flex !important; flex-wrap: wrap; gap: 16px; text-align: left; }
+    .hero-stat { flex: 1 1 220px; }
+    .l90-hero .hero-stat { flex: 1 1 30%; }
+    .hero-stat { background: #fff; border: 1px solid var(--hair); border-radius: var(--r-card); padding: 22px 24px; box-shadow: var(--shadow-soft); transition: transform .2s ease, box-shadow .2s ease; }
+    .hero-stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+    .hero-stat-value, .hero-stat-value.green, .hero-stat-value.cyan { font-size: 38px; font-weight: 900; color: var(--blue) !important; line-height: 1; margin-bottom: 8px; letter-spacing: -1px; }
+    .hero-stat-label { font-size: 11px; color: var(--steel); font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; line-height: 1.4; }
+    .hero-stat-change { font-size: 11px; font-weight: 700; margin-top: 10px; margin-right: 4px; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+    .hero-stat-change.up { background: rgba(18,161,80,.10); color: #0d7d3d; }
+    .hero-stat-change.down { background: rgba(229,72,77,.10); color: #c2343a; }
+    .hero-stat-change.flat { background: rgba(84,103,135,.10); color: var(--steel); }
+    .mom-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .mom-badge.up { background: rgba(18,161,80,.10); color: #0d7d3d; }
+    .mom-badge.down { background: rgba(229,72,77,.10); color: #c2343a; }
+    .mom-badge.flat { background: rgba(84,103,135,.10); color: var(--steel); }
 
-    /* MoM BADGES (inline) */
-    .mom-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    .mom-badge.up { background: rgba(40, 200, 64, 0.12); color: #1a7a2d; }
-    .mom-badge.down { background: rgba(255, 95, 87, 0.12); color: #cc3d36; }
-    .mom-badge.flat { background: rgba(156, 163, 175, 0.12); color: #777; }
+    /* MAIN */
+    .main { max-width: 1160px; margin: -28px auto 0; padding: 0 24px 72px; position: relative; z-index: 2; }
+    .note-banner { background: #fff; border: 1px solid var(--hair); border-left: 4px solid var(--blue); border-radius: 12px; padding: 14px 20px; margin-bottom: 24px; font-size: 14px; color: var(--muted); line-height: 1.55; box-shadow: var(--shadow-soft); }
+    .note-banner strong { color: var(--navy); }
+    .section { background: #fff; border-radius: var(--r-card); padding: 32px; margin-bottom: 24px; border: 1px solid var(--hair); box-shadow: var(--shadow-soft); }
+    .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .section-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; background: var(--ice); border: 1px solid var(--line); }
+    .section-icon.blue, .section-icon.green, .section-icon.gold, .section-icon.red, .section-icon.purple, .section-icon.cyan-bg { background: var(--ice); }
+    .section-title { font-size: 21px; font-weight: 900; color: var(--navy); letter-spacing: -.3px; line-height: 1.2; }
+    .section-subtitle { font-size: 13px; color: var(--steel); margin-top: 2px; }
+    .eyebrow { font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: 1.68px; text-transform: uppercase; margin-bottom: 8px; }
 
-    /* ===== MAIN ===== */
-    .main {
-      max-width: 1200px;
-      margin: -24px auto 0;
-      padding: 0 24px 60px;
-      position: relative;
-      z-index: 2;
-    }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+    .metric-card { background: var(--ice); border: 1px solid var(--line); border-radius: 14px; padding: 22px 18px; text-align: center; }
+    .metric-card-value { font-size: 30px; font-weight: 900; color: var(--navy); line-height: 1; margin-bottom: 8px; letter-spacing: -.6px; }
+    .metric-card-label { font-size: 11px; color: var(--steel); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .metric-card-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
-    /* NOTE BANNER */
-    .note-banner {
-      background: var(--white);
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--brand-primary);
-      border-radius: 8px;
-      padding: 14px 20px;
-      margin-bottom: 24px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-    .note-banner strong { color: var(--text-primary); }
-
-    /* SECTION CARDS */
-    .section {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
-      border: 1px solid var(--card-border);
-      transition: border-color 0.2s ease;
-    }
-    .section:hover { border-color: var(--card-border-hover); }
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .section-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .section-icon.blue { background: rgba(36, 131, 196, 0.1); }
-    .section-icon.green { background: rgba(40, 200, 64, 0.1); }
-    .section-icon.gold { background: rgba(254, 188, 46, 0.1); }
-    .section-icon.red { background: rgba(255, 95, 87, 0.1); }
-    .section-icon.purple { background: rgba(139, 92, 246, 0.1); }
-    .section-icon.cyan-bg { background: rgba(0, 170, 233, 0.1); }
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-    .section-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* METRIC GRID */
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 16px;
-    }
-    .metric-card {
-      background: var(--bg-light);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-    }
-    .metric-card-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--navy-dark);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .metric-card-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .metric-card-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* PIPELINE */
-    .pipeline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 24px 0;
-      overflow-x: auto;
-    }
+    .pipeline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 24px 0; overflow-x: auto; }
     .pipeline-stage { flex: 1; min-width: 100px; text-align: center; }
-    .pipeline-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 8px;
-      font-size: 22px;
-      font-weight: 800;
-      color: white;
-    }
-    .pipeline-circle.step1 { background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light)); }
-    .pipeline-circle.step2 { background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light)); }
-    .pipeline-circle.step2b { background: linear-gradient(135deg, #1a7ab5, var(--cyan-accent)); }
-    .pipeline-circle.step3 { background: linear-gradient(135deg, #d4960c, var(--warning)); }
-    .pipeline-circle.step4 { background: linear-gradient(135deg, #1e9e38, var(--success)); }
-    .pipeline-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-    .pipeline-sub { font-size: 11px; color: var(--text-muted); }
-    .pipeline-arrow { color: #cbd5e1; font-size: 20px; flex-shrink: 0; }
+    .pipeline-circle { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 23px; font-weight: 900; color: #fff; box-shadow: 0 10px 24px -10px rgba(36,131,196,.55); }
+    .pipeline-circle.step1 { background: var(--navy); box-shadow: 0 10px 24px -10px rgba(25,30,40,.5); }
+    .pipeline-circle.step2 { background: var(--steel); box-shadow: 0 10px 24px -10px rgba(84,103,135,.5); }
+    .pipeline-circle.step2b { background: var(--blue-dk); }
+    .pipeline-circle.step3 { background: var(--blue); }
+    .pipeline-circle.step4 { background: var(--cyan); box-shadow: 0 10px 24px -10px rgba(0,172,233,.6); }
+    .pipeline-label { font-size: 12px; font-weight: 700; color: var(--navy); }
+    .pipeline-sub { font-size: 11px; color: var(--steel); }
+    .pipeline-arrow { color: var(--sky); font-size: 20px; flex-shrink: 0; }
 
-    /* TABLES */
-    .source-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-    .source-table th {
-      text-align: left;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 10px 16px;
-      border-bottom: 2px solid rgba(25, 30, 40, 0.06);
-    }
-    .source-table th.right { text-align: right; }
-    .source-table td {
-      padding: 12px 16px;
-      font-size: 14px;
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-      color: var(--text-primary);
-    }
-    .source-table td.right { text-align: right; }
-    .source-table tr:last-child td { border-bottom: none; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .source-table th, .cac-table th, .invest-table th, .forecast-table th, .data-table th { text-align: left; font-size: 11px; font-weight: 700; color: var(--steel); text-transform: uppercase; letter-spacing: 1px; padding: 10px 16px; border-bottom: 2px solid var(--hair); white-space: nowrap; }
+    .source-table th.right, .cac-table th.right, .invest-table th.right, .forecast-table th.right, .data-table th.right { text-align: right; }
+    .data-table th, .data-table td { padding-left: 12px !important; padding-right: 12px !important; }
+    .source-table td, .invest-table td, .data-table td { padding: 13px 16px; font-size: 14px; border-bottom: 1px solid var(--hair); color: var(--navy); }
+    .cac-table td, .forecast-table td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--hair); color: var(--navy); }
+    .source-table td.right, .data-table td.right { text-align: right; }
+    .cac-table td.right, .invest-table td.right, .forecast-table td.right { text-align: right; font-weight: 700; }
+    .source-table tr:last-child td, .cac-table tr:last-child td, .invest-table tr:last-child td, .forecast-table tr:last-child td, .data-table tr:last-child td { border-bottom: none; }
+    .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .data-table th.num { text-align: right; }
+    .data-table tr.total td { font-weight: 900; background: var(--ice); border-top: 2px solid var(--line); }
 
-    .source-tag {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .source-tag.meta { background: rgba(36, 131, 196, 0.1); color: var(--brand-primary); }
-    .source-tag.cold { background: rgba(254, 188, 46, 0.12); color: #a37800; }
-    .source-tag.organic { background: rgba(40, 200, 64, 0.1); color: #1a7a2d; }
-    .source-tag.google { background: rgba(255, 95, 87, 0.1); color: #cc3d36; }
-    .source-tag.other { background: rgba(25, 30, 40, 0.06); color: var(--text-secondary); }
-    .source-tag.referral { background: rgba(139, 92, 246, 0.1); color: #6b3fc7; }
-    .source-tag.hampton { background: rgba(0, 170, 233, 0.1); color: #0088bb; }
-    .source-tag.ba { background: rgba(139, 92, 246, 0.08); color: #7c3aed; }
-    .source-tag.wolf { background: rgba(245, 158, 11, 0.1); color: #b45309; }
-    .source-tag.ikoni { background: rgba(236, 72, 153, 0.1); color: #be185d; }
+    .source-tag { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .source-tag.meta { background: rgba(36,131,196,.10); color: var(--blue-dk); }
+    .source-tag.cold { background: rgba(217,138,0,.12); color: #9a6200; }
+    .source-tag.organic { background: rgba(18,161,80,.10); color: #0d7d3d; }
+    .source-tag.google { background: rgba(229,72,77,.10); color: #c2343a; }
+    .source-tag.other { background: rgba(84,103,135,.10); color: var(--muted); }
+    .source-tag.referral { background: rgba(124,92,246,.10); color: #6240d6; }
+    .source-tag.hampton { background: rgba(0,172,233,.12); color: #0082b3; }
+    .source-tag.ba { background: rgba(124,92,246,.08); color: #6240d6; }
+    .source-tag.wolf { background: rgba(217,138,0,.12); color: #9a6200; }
+    .source-tag.ikoni { background: rgba(236,72,153,.10); color: #b3206a; }
+    .bar-container { width: 90px; height: 8px; background: var(--ice-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .bar-fill.meta { background: var(--blue); } .bar-fill.cold { background: #d98a00; } .bar-fill.organic { background: var(--success); }
+    .bar-fill.google { background: var(--error); } .bar-fill.other { background: var(--steel); } .bar-fill.referral { background: #7c5cf6; }
+    .rate-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .rate-badge.good { background: rgba(18,161,80,.10); color: #0d7d3d; }
+    .rate-badge.warn { background: rgba(217,138,0,.12); color: #9a6200; }
+    .rate-badge.bad { background: rgba(229,72,77,.10); color: #c2343a; }
 
-    .bar-container { width: 80px; height: 8px; background: rgba(25, 30, 40, 0.06); border-radius: 4px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 4px; }
-    .bar-fill.meta { background: linear-gradient(90deg, var(--brand-primary), var(--brand-primary-light)); }
-    .bar-fill.cold { background: linear-gradient(90deg, #d4960c, var(--warning)); }
-    .bar-fill.organic { background: linear-gradient(90deg, #1e9e38, var(--success)); }
-    .bar-fill.google { background: linear-gradient(90deg, #cc3d36, var(--error)); }
-    .bar-fill.other { background: linear-gradient(90deg, #6b7280, #9ca3af); }
-    .bar-fill.referral { background: linear-gradient(90deg, #6b3fc7, #8b5cf6); }
-
-    /* No-show rate badge */
-    .rate-badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .rate-badge.good { background: rgba(40, 200, 64, 0.1); color: #1a7a2d; }
-    .rate-badge.warn { background: rgba(254, 188, 46, 0.12); color: #a37800; }
-    .rate-badge.bad { background: rgba(255, 95, 87, 0.1); color: #cc3d36; }
-
-    .cac-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-    .cac-table th {
-      text-align: left;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 10px 16px;
-      border-bottom: 2px solid rgba(25, 30, 40, 0.06);
-    }
-    .cac-table th.right { text-align: right; }
-    .cac-table td {
-      padding: 10px 16px;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-      color: var(--text-primary);
-    }
-    .cac-table td.right { text-align: right; font-weight: 600; }
-    .cac-table tr:last-child td { border-bottom: none; }
-
-    /* DEALS */
-    .deal-item {
-      display: flex;
-      align-items: center;
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-      gap: 16px;
-    }
+    .deal-item { display: flex; align-items: center; padding: 14px 8px; border-bottom: 1px solid var(--hair); gap: 16px; }
     .deal-item:last-child { border-bottom: none; }
-    .deal-number {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light));
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+    .deal-number { width: 30px; height: 30px; border-radius: 50%; background: var(--ice); border: 1.5px solid var(--line); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
     .deal-info { flex: 1; }
-    .deal-name { font-size: 14px; font-weight: 600; color: var(--navy-dark); }
-    .deal-source { font-size: 11px; margin-top: 2px; }
-    .deal-amount { font-size: 14px; font-weight: 700; color: var(--success); white-space: nowrap; }
-
-    /* SUMMARY ROW */
-    .summary-row {
-      background: var(--navy-dark);
-      border-radius: 10px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 16px;
-    }
-    .summary-row span { color: var(--text-muted); font-size: 13px; font-weight: 500; }
-    .summary-row strong { color: var(--white); font-size: 16px; font-weight: 700; }
-
-    /* TWO COL */
+    .deal-name { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .deal-source { font-size: 11px; margin-top: 3px; }
+    .deal-amount { font-size: 15px; font-weight: 900; color: var(--blue); white-space: nowrap; }
+    .summary-row { background: var(--ice); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+    .summary-row span { color: var(--steel); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .summary-row strong { color: var(--navy); font-size: 17px; font-weight: 900; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    @media (max-width: 768px) {
-      .two-col { grid-template-columns: 1fr; }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .footer {
-      text-align: center;
-      padding: 32px 24px;
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
+    .two-col > .section { margin-bottom: 24px; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } .hero-stat, .l90-hero .hero-stat { flex: 1 1 40%; } .hero { padding: 44px 16px 56px; } .section { padding: 22px; } .ibar { grid-template-columns: 92px 1fr 112px; } }
+    .footer { text-align: center; padding: 36px 24px 48px; color: var(--steel); font-size: 12px; font-weight: 600; letter-spacing: .4px; }
     .chart-container { position: relative; height: 260px; margin-top: 16px; }
     .chart-container-tall { position: relative; height: 340px; margin-top: 16px; }
 
-    /* INVESTMENT TABLE */
-    .invest-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-    .invest-table th {
-      text-align: left;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 10px 16px;
-      border-bottom: 2px solid rgba(25, 30, 40, 0.06);
-    }
-    .invest-table th.right { text-align: right; }
-    .invest-table td {
-      padding: 12px 16px;
-      font-size: 14px;
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-      color: var(--text-primary);
-    }
-    .invest-table td.right { text-align: right; font-weight: 600; }
-    .invest-table tr:last-child td { border-bottom: none; }
-    .invest-table .total-row td {
-      font-weight: 700;
-      border-top: 2px solid rgba(25, 30, 40, 0.1);
-      background: var(--bg-light);
-    }
-    .invest-row { cursor: pointer; transition: background 0.15s ease; }
-    .invest-row:hover { background: var(--bg-light); }
-    .invest-row .expand-icon {
-      display: inline-block;
-      transition: transform 0.2s ease;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-right: 8px;
-    }
+    .invest-table .total-row td { font-weight: 900; border-top: 2px solid var(--line); background: var(--ice); }
+    .invest-row { cursor: pointer; transition: background .15s ease; }
+    .invest-row:hover { background: var(--ice); }
+    .invest-row .expand-icon { display: inline-block; transition: transform .2s ease; font-size: 11px; color: var(--blue); margin-right: 8px; }
     .invest-row.expanded .expand-icon { transform: rotate(90deg); }
     .invest-detail { display: none; }
     .invest-detail.show { display: table-row; }
-    .invest-detail td {
-      padding: 0 16px 16px 48px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-    }
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      padding: 12px 0;
-    }
-    .detail-item {
-      background: var(--bg-light);
-      border-radius: 8px;
-      padding: 10px 14px;
-    }
-    .detail-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .detail-value {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy-dark);
-      margin-top: 2px;
-    }
+    .invest-detail td { padding: 0 16px 16px 44px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--hair); }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; padding: 12px 0; }
+    .detail-item { background: var(--ice); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+    .detail-label { font-size: 10px; font-weight: 700; color: var(--steel); text-transform: uppercase; letter-spacing: .8px; }
+    .detail-value { font-size: 16px; font-weight: 900; color: var(--navy); margin-top: 2px; }
 
-    /* TYPEFORM FUNNEL */
-    .funnel-visual {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 20px 0;
-    }
-    .funnel-step {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .funnel-bar-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .funnel-bar {
-      height: 40px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      padding-left: 16px;
-      font-size: 14px;
-      font-weight: 700;
-      color: white;
-      transition: width 0.6s ease;
-      min-width: 60px;
-    }
-    .funnel-step-label {
-      width: 100px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .funnel-step-pct {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      width: 50px;
-      flex-shrink: 0;
-    }
-    .funnel-drop {
-      font-size: 11px;
-      color: var(--text-muted);
-      padding: 4px 0 4px 116px;
-    }
+    .funnel-visual { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+    .funnel-step { display: flex; align-items: center; gap: 16px; }
+    .funnel-bar-wrap { flex: 1; display: flex; align-items: center; gap: 12px; }
+    .funnel-bar { height: 42px; border-radius: 10px; display: flex; align-items: center; padding-left: 16px; font-size: 14px; font-weight: 900; color: #fff; transition: width .6s ease; min-width: 60px; }
+    .funnel-step-label { width: 100px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; flex-shrink: 0; }
+    .funnel-step-pct { font-size: 13px; font-weight: 700; color: var(--steel); width: 54px; flex-shrink: 0; }
+    .funnel-drop { font-size: 11px; color: var(--steel); padding: 4px 0 4px 116px; }
 
-    /* L90 SPECIFIC */
-    .l90-hero {
-      background: linear-gradient(135deg, #0f1520 0%, var(--navy-dark) 50%, #1a2538 100%);
-    }
-    .trend-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-    .trend-indicator.up-good { background: rgba(40, 200, 64, 0.1); color: #1a7a2d; }
-    .trend-indicator.down-bad { background: rgba(255, 95, 87, 0.1); color: #cc3d36; }
-    .trend-indicator.down-good { background: rgba(40, 200, 64, 0.1); color: #1a7a2d; }
-    .trend-indicator.up-bad { background: rgba(255, 95, 87, 0.1); color: #cc3d36; }
-    .trend-indicator.stable { background: rgba(254, 188, 46, 0.1); color: #a37800; }
-    .trend-indicator.critical { background: rgba(255, 95, 87, 0.2); color: #cc3d36; font-weight: 700; }
-
-    .forecast-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-    .forecast-table th {
-      text-align: left;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 10px 16px;
-      border-bottom: 2px solid rgba(25, 30, 40, 0.06);
-    }
-    .forecast-table th.right { text-align: right; }
-    .forecast-table td {
-      padding: 10px 16px;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-      color: var(--text-primary);
-    }
-    .forecast-table td.right { text-align: right; font-weight: 600; }
-    .forecast-table tr:last-child td { border-bottom: none; }
-
-    .cac-bar-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .cac-bar-label {
-      width: 130px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .cac-bar-track {
-      flex: 1;
-      height: 28px;
-      background: rgba(25, 30, 40, 0.04);
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-    }
-    .cac-bar-fill {
-      height: 100%;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      padding-left: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: white;
-      min-width: fit-content;
-      padding-right: 10px;
-    }
-    .cac-bar-fill.green { background: linear-gradient(90deg, #1e9e38, var(--success)); }
-    .cac-bar-fill.yellow { background: linear-gradient(90deg, #d4960c, var(--warning)); }
-    .cac-bar-fill.red { background: linear-gradient(90deg, #cc3d36, var(--error)); }
-
-    /* COMPARISON TABLE */
-    .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
-    .compare-table th {
-      text-align: right;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 10px 12px;
-      border-bottom: 2px solid rgba(25, 30, 40, 0.06);
-    }
+    .trend-indicator { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .trend-indicator.up-good, .trend-indicator.down-good { background: rgba(18,161,80,.10); color: #0d7d3d; }
+    .trend-indicator.down-bad, .trend-indicator.up-bad { background: rgba(229,72,77,.10); color: #c2343a; }
+    .trend-indicator.stable { background: rgba(217,138,0,.12); color: #9a6200; }
+    .trend-indicator.critical { background: rgba(229,72,77,.18); color: #c2343a; }
+    .cac-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .cac-bar-label { width: 130px; font-size: 13px; font-weight: 700; color: var(--muted); text-align: right; flex-shrink: 0; }
+    .cac-bar-track { flex: 1; height: 28px; background: var(--ice-2); border-radius: 8px; overflow: hidden; position: relative; }
+    .cac-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 900; color: #fff; min-width: fit-content; }
+    .cac-bar-fill.green { background: var(--success); } .cac-bar-fill.yellow { background: #d98a00; } .cac-bar-fill.red { background: var(--error); }
+    .compare-table { font-size: 13px; }
+    .compare-table th { text-align: right; font-size: 11px; font-weight: 700; color: var(--steel); text-transform: uppercase; letter-spacing: 1px; padding: 10px 12px; border-bottom: 2px solid var(--hair); }
     .compare-table th:first-child { text-align: left; }
-    .compare-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
-      text-align: right;
-      font-weight: 500;
-    }
-    .compare-table td:first-child { text-align: left; font-weight: 600; color: var(--text-secondary); }
+    .compare-table td { padding: 11px 12px; border-bottom: 1px solid var(--hair); text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .compare-table td:first-child { text-align: left; font-weight: 700; color: var(--muted); }
     .compare-table tr:last-child td { border-bottom: none; }
-    .compare-table .avg-col { background: var(--bg-light); font-weight: 700; }
+    .compare-table .avg-col { background: var(--ice); font-weight: 900; }
 
-    /* PRINT */
-    @media print {
-      .tab-bar { display: none !important; }
-      .tab-select { display: none !important; }
-      .tab-content { display: block !important; page-break-after: always; }
-      .hero { padding-top: 24px; }
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
+    /* INSIGHTS */
+    .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media (max-width: 820px) { .insight-grid { grid-template-columns: 1fr; } }
+    .ibar-title { font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+    .ibar-sub { font-size: 12px; color: var(--steel); margin-bottom: 14px; }
+    .ibar { display: grid; grid-template-columns: 118px 1fr 128px; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .ibar-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: right; }
+    .ibar-track { height: 30px; background: var(--ice); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .ibar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 7px; min-width: 3px; }
+    .ibar-fill.top { background: linear-gradient(90deg, var(--blue-dk), var(--blue)); }
+    .ibar-fill.dim { background: var(--sky); }
+    .ibar-val { font-size: 15px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .ibar-val small { display: block; font-size: 10.5px; font-weight: 600; color: var(--steel); letter-spacing: .2px; }
+    .takeaway { margin-top: 22px; background: var(--ice); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+    .takeaway-tag { font-size: 10.5px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: #fff; background: var(--blue); border-radius: 999px; padding: 5px 12px; white-space: nowrap; margin-top: 2px; }
+    .takeaway p { font-size: 14.5px; color: var(--navy); line-height: 1.55; }
+    .takeaway p strong { font-weight: 900; }
+    .takeaway .next { display: block; margin-top: 6px; color: var(--muted); font-size: 13.5px; }
+    .action-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; counter-reset: act; }
+    @media (max-width: 820px) { .action-list { grid-template-columns: 1fr; } }
+    .action { background: var(--ice); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 20px 64px; position: relative; }
+    .action::before { counter-increment: act; content: counter(act); position: absolute; left: 20px; top: 20px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .action h4 { font-size: 15px; font-weight: 900; color: var(--navy); margin-bottom: 4px; letter-spacing: -.2px; }
+    .action p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .6px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
+    .pill.scale { background: rgba(18,161,80,.12); color: #0d7d3d; }
+    .pill.keep { background: rgba(36,131,196,.12); color: var(--blue-dk); }
+    .pill.watch { background: rgba(217,138,0,.14); color: #9a6200; }
+    .pill.cut { background: rgba(229,72,77,.12); color: #c2343a; }
+    .pill.ended { background: rgba(84,103,135,.12); color: var(--steel); }
+    .pill.free { background: var(--ice-2); color: var(--blue-dk); }
+    .fine { font-size: 12px; color: var(--steel); line-height: 1.55; margin-top: 14px; }
+    .cohort-cell { display: inline-block; min-width: 52px; text-align: center; padding: 4px 8px; border-radius: 8px; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    @media print { .tab-bar { display: none !important; } .tab-content { display: block !important; page-break-after: always; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   </style>
 </head>
 <body>
 
 <!-- ===== TAB BAR ===== -->
 <div class="tab-bar">
-  <select id="tab-select" class="tab-select">
-    <option value="oct">October 2026</option>
-    <option value="sep">September 2026</option>
-    <option value="aug">August 2026</option>
-    <option value="jul">July 2026</option>
-    <option value="jun">June 2026</option>
-    <option value="may">May 2026</option>
-    <option value="apr">April 2026</option>
-    <option value="mar">March 2026</option>
-    <option value="l90">Last 90 Days (L90)</option>
-    <option value="ytd">Year-to-Date</option>
+  <div class="brand"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAC0CAIAAABT4dMdAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAFgmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI2LTAyLTA1PC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkRhdGE+eyZxdW90O2RvYyZxdW90OzomcXVvdDtEQUhBZlBoUHFLZyZxdW90OywmcXVvdDt1c2VyJnF1b3Q7OiZxdW90O1VBRFhhMTgtcDVBJnF1b3Q7LCZxdW90O2JyYW5kJnF1b3Q7OiZxdW90O1VuaWNvcm4gSW5ub3ZhdGlvbnMmIzM5O3MgdGVhbSZxdW90O308L0F0dHJpYjpEYXRhPgogICAgIDxBdHRyaWI6RXh0SWQ+NGM5MzQ2MjQtYzZmYS00ZDA5LWJhYmUtZDE5OGUwZTVlOWE1PC9BdHRyaWI6RXh0SWQ+CiAgICAgPEF0dHJpYjpGYklkPjUyNTI2NTkxNDE3OTU4MDwvQXR0cmliOkZiSWQ+CiAgICAgPEF0dHJpYjpUb3VjaFR5cGU+MjwvQXR0cmliOlRvdWNoVHlwZT4KICAgIDwvcmRmOmxpPgogICA8L3JkZjpTZXE+CiAgPC9BdHRyaWI6QWRzPgogPC9yZGY6RGVzY3JpcHRpb24+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpkYz0naHR0cDovL3B1cmwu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TR999NH27dsD7u23tbV98MEHRqNRxJJZs2YFP8JXqVSPPPLIhAkTBqTjcrn+93//d//+/YJZAwDa29s//PDDp59+eri9DINzT0hI+NnPftbS0tLU1IRCsWfMAIbuhomv6isvLy8tLfVxqgILbXFxMd7SazAQQo1GM3bsWDDMr27sdNi4cWMAO6aNCPn5+fn5+SIXWCyWnTt3VldX+zu3gmea2tvb//KXv/z2t7/98ssvfZwVj42NXbBggWCf1tMVP3HixO7duy0WSwAm6fX69957T/ydnJiYOH/+/FDFI1ODkEqla9asycnJ8fYrvH7h8OHDIzIIHTt27EMPPeRtbjtIhpaG8ePH400pBLM3mUwffvhhW1ubL0WDELp8+fLevXtxwKlgTyQ5OTkpKcln+4NizJgxW7duxeOX0QyEMCoqaunSpeLh8fX19X/605/wPq4+VlN85eXLl1988cWSkhKdTvfuu++WlJQMqS+457V8+XK89Nhb1bTZbB9//PHu3butVquPVuFrtFrtG2+8gS0RsWHOnDl4gePwkZ6evmHDBpGhk91u/+yzz65cuRL+YQVFUQsXLrz99tuHY0Zv6BQ9a8i8DQGqqqp27NjR2toqGDTm+YTjuEuXLu3YscNzksLg+kRR1NSpU6OiogK/IZ/BJTt16tQNGzb4PiAaKSiKmj9//tSpU0UCjXier6qqevHFF48dO4YnrgRbo+dznue1Wu2+ffteeOGF8vJy7P3RarWvv/56SUnJkB5EHEV22223eYvAwTgcjk8//fTVV1+9du2aZ09tEavcbvelS5defvnl4uJilmVFUk5OTl69erVMJhu+fh+ePF68eDEOcPR2WVtb286dO8OwAfwAcJzVunXr5s6dG3J1GHopUXx8/LRp065everttjmOO3XqlMFgWLt27bRp09RqNX654UqMl74YDIavv/56z549eOsBb89SrVbPmTMnnOsIaZpeuXJlXV1dcXFxkEt0hpuoqKi1a9deu3YN7x8rCEKovr7+j3/849y5c1etWjV+/HiZTEbTdP8ZaJ7nXS6X2Ww+ffp0cXFxVVWVZyIZF7ter3/77bflcrnIJiIYmqZXrFhx5syZs2fPigx3HQ7H4cOHa2pqli1btmTJkoSEBKlU2v+sGp7nOY5jWba5ufno0aMlJSUdHR3izUyhUNx7770iGxmEEKlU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" alt="Unicorn Marketers"><div class="tab-bar-label">Marketing Scorecard</div></div>
+  <select id="tab-select" class="tab-select" aria-label="Choose a view">
+    <optgroup label="Rollups">
+      <option value="insights">2026 Insights</option>
+      <option value="l90">Last 90 Days</option>
+      <option value="ytd">Year-to-Date</option>
+    </optgroup>
+    <optgroup label="Monthly">
+      <option value="nov">November 2026</option>
+      <option value="oct">October 2026</option>
+      <option value="sep">September 2026</option>
+      <option value="aug">August 2026</option>
+      <option value="jul">July 2026</option>
+      <option value="jun">June 2026</option>
+      <option value="may">May 2026</option>
+      <option value="apr">April 2026</option>
+      <option value="mar">March 2026</option>
+    </optgroup>
   </select>
-  <div class="tab-bar-label">Unicorn Marketers Marketing Scorecards</div>
 </div>
 
 <!-- Tab content containers -->
@@ -752,10 +255,12 @@
 <div id="tab-aug" class="tab-content"></div>
 <div id="tab-sep" class="tab-content"></div>
 <div id="tab-oct" class="tab-content"></div>
+<div id="tab-nov" class="tab-content"></div>
+<div id="tab-insights" class="tab-content"></div>
 <div id="tab-l90" class="tab-content"></div>
 <div id="tab-ytd" class="tab-content"></div>
 
-<div class="footer">Unicorn Marketers - Marketing Scorecards - Jan-Oct 2026</div>
+<div class="footer">Unicorn Marketers - Marketing Scorecard · January to November 2026</div>
 
 <script>
 // ===== DATA =====
@@ -2238,9 +1743,9 @@ const months = {
     booked: 72, showed: 57, showRate: 79.2, assessments: 33,
     showedToAssess: 57.9, dealCount: 16, revenue: 89400, avgDeal: 5588, assessCloseRate: 48.5,
     metaSpend: 15072.37, googleSpend: 617, cosTotal: 0, wolfTotal: null,
-    ikoniTotal: 2000, revcadenceTotal: null, nllTotal: null, dealForceTotal: 289,
+    ikoniTotal: 2000, revcadenceTotal: null, nllTotal: 1520, dealForceTotal: 289,
     hamptonTotal: 825, baTotal: 1667, prTotal: 0,
-    totalInvest: 20470.37, costPerBooked: 284.31, blendedCAC: 1279,
+    totalInvest: 21990.37, costPerBooked: 305.42, blendedCAC: 1374,
     typeform: { views: 342, starts: 161, subs: 64, completion: 39.8, overall: 18.7 },
     assessBySource: { "Meta": 16, "Unattributed": 4, "Deal Force": 2, "Next Level Leads": 2, "IG / Organic": 2, "Referral": 2, "Ikoni Digital": 2, "Organic": 1, "Google": 1, "Hampton": 1 },
     assessmentNames: {
@@ -2275,7 +1780,7 @@ const months = {
     ],
     outcomes: { closed: 30, notICP: 11, noShow: 15, pending: 16 },
     noShowRate: 20.8,
-    isEstimate: true,
+    isEstimate: false,
     investDetails: [
       {
         name: "Meta Ads", tagClass: "meta", booked: 30, showed: 22,
@@ -2309,9 +1814,9 @@ const months = {
       },
       {
         name: "Wolfscale", tagClass: "cold", booked: 2, showed: 2,
-        costPerBooked: "Pending", total: 0.00, totalDisplay: "Pending", momPct: null, momClass: null,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
         details: [
-          { label: "October Total", value: "Pending invoice" },
+          { label: "October Total", value: "$0" },
           { label: "Status", value: "Final month. Partnership ended." },
           { label: "Sales Calls", value: "2 booked / 2 showed" },
           { label: "Partnership Calls (excluded)", value: "9" },
@@ -2319,33 +1824,34 @@ const months = {
           { label: "October Deals", value: "0" },
           { label: "September Total", value: "$1,995.00", style: "color: var(--text-muted)" }
         ],
-        footnote: "Final month with Wolfscale. Of 11 bookings, only 2 were sales conversations; the other 9 were partnership or referral calls and are excluded from booked calls and show rate. Zero assessments and zero deals across the last four months. October invoice still outstanding and excluded from totals."
+        footnote: "Final month with Wolfscale. Of 11 bookings, only 2 were sales conversations; the other 9 were partnership or referral calls and are excluded from booked calls and show rate. Zero assessments and zero deals across the last four months. The last invoice was September, so October carried no charge."
       },
       {
         name: "RevCadence", tagClass: "cold", booked: 3, showed: 3,
-        costPerBooked: "Pending", total: 0.00, totalDisplay: "Pending", momPct: null, momClass: null,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
         details: [
-          { label: "October Total", value: "Pending invoice" },
+          { label: "October Total", value: "$0" },
           { label: "New October Leads", value: "3 booked / 3 showed" },
           { label: "Show Rate", value: "100%" },
           { label: "October Assessments Hosted", value: "0" },
           { label: "October Deals", value: "0" },
           { label: "September Total", value: "$1,500", style: "color: var(--text-muted)" }
         ],
-        footnote: "Second month delivering meetings. All 3 showed, but all 3 were disqualified as not an ICP fit. Six bookings across two months with zero assessments. October invoice still outstanding and excluded from totals."
+        footnote: "Second month delivering meetings. All 3 showed, but all 3 were disqualified as not an ICP fit. Six bookings across two months with zero assessments. No October charge because the prepaid meeting minimum has not been met."
       },
       {
         name: "Next Level Leads", tagClass: "cold", booked: 5, showed: 2,
-        costPerBooked: "Pending", total: 0.00, totalDisplay: "Pending", momPct: null, momClass: null,
+        costPerBooked: "$304.00", total: 1520.00, momPct: null, momClass: null,
         details: [
           { label: "Pricing Model", value: "Pay per performance" },
-          { label: "October Fee", value: "Pending invoice" },
+          { label: "October Fee", value: "$1,520" },
+          { label: "CAC", value: "$1,520" },
           { label: "New October Leads", value: "5 booked / 2 showed" },
           { label: "Show Rate", value: "40.0%" },
           { label: "October Assessments Hosted", value: "2" },
           { label: "October Deals", value: "1 (Stoic Physique)" }
         ],
-        footnote: "First performance deal closed: Stoic Physique at $4,000/mo consulting. Also delivered the Tattoo Zoo assessment. Worst show rate of any source at 40.0%, with 3 of 5 not showing. Performance fee still pending, so total investment and CAC will move once it lands."
+        footnote: "First performance deal closed: Stoic Physique at $4,000/mo consulting. Also delivered the Tattoo Zoo assessment. Worst show rate of any source at 40.0%, with 3 of 5 not showing. The $1,520 is the first-month commission on Stoic Physique; smaller recurring commissions of $240 follow in later months."
       },
       {
         name: "Deal Force", tagClass: "referral", booked: 1, showed: 1,
@@ -2466,17 +1972,215 @@ const months = {
       { channel: "Google Ads", tagClass: "google", deals: 1, spend: "$617", cac: "$617", cacColor: "var(--success)" },
       { channel: "Hampton", tagClass: "hampton", deals: 1, spend: "$825", cac: "$825", cacColor: "var(--success)" },
       { channel: "Meta Ads", tagClass: "meta", deals: 9, spend: "$15,072", cac: "$1,675", cacColor: "var(--success)" },
-      { channel: "Next Level Leads", tagClass: "cold", deals: 1, spend: "Pending", cac: "Pending", cacColor: "var(--text-muted)" },
+      { channel: "Next Level Leads", tagClass: "cold", deals: 1, spend: "$1,520", cac: "$1,520", cacColor: "var(--success)" },
       { channel: "Ikoni Digital", tagClass: "cold", deals: 0, spend: "$2,000", cac: "N/A", cacColor: "var(--error)" },
-      { channel: "Wolfscale", tagClass: "cold", deals: 0, spend: "Pending", cac: "Pending", cacColor: "var(--text-muted)" },
+      { channel: "Wolfscale", tagClass: "cold", deals: 0, spend: "$0", cac: "N/A", cacColor: "var(--text-muted)" },
       { channel: "Board of Advisors", tagClass: "hampton", deals: 0, spend: "$1,667", cac: "N/A", cacColor: "var(--error)" },
-      { channel: "RevCadence", tagClass: "cold", deals: 0, spend: "Pending", cac: "Pending", cacColor: "var(--text-muted)" }
+      { channel: "RevCadence", tagClass: "cold", deals: 0, spend: "$0", cac: "N/A", cacColor: "var(--text-muted)" }
     ],
-    cacSummary: { label: "Blended CAC (All 16 Deals)", value: "$1,279" }
+    cacSummary: { label: "Blended CAC (All 16 Deals)", value: "$1,374" }
+  },
+  nov: {
+    label: "November 2026", period: "Full month of November 2026 (through 11/30)",
+    booked: 51, showed: 38, showRate: 74.5, assessments: 21,
+    showedToAssess: 55.3, dealCount: 5, revenue: 34100, avgDeal: 6820, assessCloseRate: 23.8,
+    metaSpend: 17376.20, googleSpend: 494, cosTotal: 0, wolfTotal: 0,
+    ikoniTotal: 1300, revcadenceTotal: 0, nllTotal: 240, hamptonTotal: 825, baTotal: 1667, prTotal: 0,
+    totalInvest: 21902.20, costPerBooked: 429.45, blendedCAC: 4380,
+    rebookings: 9,
+    typeform: { views: 563, starts: 156, subs: 73, completion: 46.8, overall: 13.0 },
+    assessBySource: { "Meta": 8, "Unattributed": 7, "Ikoni Digital": 2, "Next Level Leads": 1, "Referral": 1, "Organic": 1, "TikTok": 1 },
+    assessmentNames: {
+      "Meta": ["HighCamp Supply", "SoftTouch Laser", "LA Smile Specialists", "KOBO Pickleball", "Rose Peptides", "EnzoClean", "Holly Fit", "InDepth Detailing"],
+      "Unattributed": ["TPUSA", "Klassikasa", "Kids Art Box", "Reef", "Shine Wedding Invitations", "Breathewave", "Total Softwash"],
+      "Ikoni Digital": ["Rejuvaskin", "ShadowDragon"],
+      "Next Level Leads": ["Superstratum Labs"],
+      "Referral": ["Factory Direct Blinds"],
+      "Organic": ["Macroplate"],
+      "TikTok": ["QuantVue"]
+    },
+    dealsList: [
+      { name: "White & Warren", source: "Hampton", amount: 12500, note: "4 months UM. Largest deal of the year." },
+      { name: "NOA Jewelry", source: "Meta", amount: 7900, note: "4 months UM" },
+      { name: "Hytz", source: "Organic", amount: 4900, note: "4 months UM" },
+      { name: "Superstratum Labs", source: "Next Level Leads", amount: 4900, note: "4 months UM" },
+      { name: "Danarys NYC", source: "Meta", amount: 3900, note: "4 months UM" }
+    ],
+    outcomes: { closed: 26, notICP: 5, noShow: 13, pending: 7 },
+    noShowRate: 25.5,
+    isEstimate: false,
+    investDetails: [
+      {
+        name: "Meta Ads", tagClass: "meta", booked: 24, showed: 16,
+        costPerBooked: "$724.01", total: 17376.20, momPct: "+15.3%", momClass: "down",
+        details: [
+          { label: "Ad Spend (November)", value: "$17,376.20" },
+          { label: "Booked / Showed", value: "24 / 16" },
+          { label: "Show Rate", value: "66.7%" },
+          { label: "November Assessments Hosted", value: "8" },
+          { label: "November Deals", value: "2" },
+          { label: "CAC", value: "$8,688" },
+          { label: "October Total", value: "$15,072.37", style: "color: var(--text-muted)" },
+          { label: "MoM Change", value: "+15.3%", style: "color: var(--error)" }
+        ],
+        footnote: "Highest Meta spend of the year bought fewer net new D1s: 24, down from 30 in October, so cost per D1 rose from $502 to $724. 8 hosted assessments and 2 deals (NOA Jewelry, Danarys NYC) worth $11,800. CAC of $8,688 is the weakest of the year, though most November assessments are still open."
+      },
+      {
+        name: "Ikoni Digital", tagClass: "cold", booked: 6, showed: 4,
+        costPerBooked: "$216.67", total: 1300.00, momPct: "-35.0%", momClass: "up",
+        details: [
+          { label: "November Total (finalized)", value: "$1,300" },
+          { label: "Structure", value: "$250 tech fee + 3 meetings at $350" },
+          { label: "New November Leads", value: "6 booked / 4 showed" },
+          { label: "Show Rate", value: "66.7%" },
+          { label: "November Assessments Hosted", value: "2" },
+          { label: "November Deals", value: "0" },
+          { label: "October Total", value: "$2,000", style: "color: var(--text-muted)" },
+          { label: "MoM Change", value: "-35.0%", style: "color: var(--success)" }
+        ],
+        footnote: "Steady second month. 6 D1s at $217 each, the lowest cost per D1 of any paid channel, and 2 hosted assessments (Rejuvaskin, ShadowDragon). No deal closed in November; four assessments across October and November are still in play."
+      },
+      {
+        name: "Next Level Leads", tagClass: "cold", booked: 1, showed: 1,
+        costPerBooked: "$240.00", total: 240.00, momPct: "-84.2%", momClass: "up",
+        details: [
+          { label: "Pricing Model", value: "Pay per performance" },
+          { label: "November Charge", value: "$240" },
+          { label: "What it covers", value: "Recurring commission, Stoic Physique" },
+          { label: "New November Leads", value: "1 booked / 1 showed" },
+          { label: "November Assessments Hosted", value: "1" },
+          { label: "November Deals", value: "1 (Superstratum Labs)" }
+        ],
+        footnote: "Second closed deal in two months: Superstratum Labs at $4,900/mo. The $240 charged in November is the recurring commission on Stoic Physique, which closed in October. The first-month commission on Superstratum Labs has not been billed yet and is expected in December."
+      },
+      {
+        name: "RevCadence", tagClass: "cold", booked: 1, showed: 0,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
+        details: [
+          { label: "November Charge", value: "$0" },
+          { label: "Why", value: "Prepaid meeting minimum not yet met" },
+          { label: "New November Leads", value: "1 booked / 0 showed" },
+          { label: "November Assessments Hosted", value: "0" },
+          { label: "November Deals", value: "0" }
+        ],
+        footnote: "No charge in November because the prepaid meeting minimum has not been delivered. One booking, which cancelled. Seven bookings across three months with no assessments."
+      },
+      {
+        name: "Wolfscale", tagClass: "cold", booked: 1, showed: 0,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
+        details: [
+          { label: "November Charge", value: "$0 (last invoice was September)" },
+          { label: "New November Leads", value: "1 booked / 0 showed" },
+          { label: "November Assessments Hosted", value: "0" },
+          { label: "November Deals", value: "0" }
+        ],
+        footnote: "Partnership ended; the last invoice was September. One trailing booking in early November was not hosted."
+      },
+      {
+        name: "Hampton", tagClass: "hampton", booked: "-", showed: "-",
+        costPerBooked: "-", total: 825.00, momPct: "0.0%", momClass: "flat",
+        details: [
+          { label: "Annual Fee", value: "$9,900/yr" },
+          { label: "Monthly Prorated", value: "$825/mo" },
+          { label: "November Assessments Hosted", value: "0" },
+          { label: "November Deals", value: "1 (White & Warren)" },
+          { label: "CAC", value: "$825" }
+        ],
+        footnote: "Fourth straight month with a closed deal, and the largest of the year: White & Warren at $12,500/mo. Four deals in four months on $825/mo."
+      },
+      {
+        name: "Board of Advisors", tagClass: "hampton", booked: "-", showed: "-",
+        costPerBooked: "-", total: 1667.00, momPct: "0.0%", momClass: "flat",
+        details: [
+          { label: "Annual Fee", value: "$20,000/yr" },
+          { label: "Monthly Prorated", value: "$1,667/mo" },
+          { label: "November Assessments Hosted", value: "0" },
+          { label: "November Deals", value: "0" }
+        ],
+        footnote: "Fourth straight month with nothing attributed. $6,668 across August through November with no assessments and no deals."
+      },
+      {
+        name: "Google Ads", tagClass: "google", booked: 0, showed: 0,
+        costPerBooked: "-", total: 494.00, momPct: "-19.9%", momClass: "up",
+        details: [
+          { label: "Ad Spend (November)", value: "$494.00" },
+          { label: "Booked / Showed", value: "0 / 0" },
+          { label: "November Assessments Hosted", value: "0" },
+          { label: "November Deals", value: "0" },
+          { label: "October Total", value: "$617.00", style: "color: var(--text-muted)" },
+          { label: "MoM Change", value: "-19.9%", style: "color: var(--success)" }
+        ],
+        footnote: "No D1s attributed to Google in November on $494 of spend, after 3 in October. With 16 unattributed bookings this month, some Google leads may be landing without a source."
+      },
+      {
+        name: "Organic / Other", tagClass: "organic", booked: 17, showed: 16,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
+        details: [
+          { label: "Organic", value: "1" },
+          { label: "Unattributed", value: "16" },
+          { label: "Show Rate", value: "94.1%" },
+          { label: "November Assessments Hosted", value: "8" },
+          { label: "November Deals", value: "1 (Hytz)" },
+          { label: "CAC", value: "$0" }
+        ],
+        footnote: "16 of 51 net new D1s carry no source, 31% of the month and the highest share of the year. This group showed at 94% and produced 8 of the 21 hosted assessments, so real pipeline is going uncredited. 1 deal closed (Hytz at $4,900/mo)."
+      },
+      {
+        name: "TikTok", tagClass: "other", booked: 1, showed: 1,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
+        details: [
+          { label: "New November Leads", value: "1 booked / 1 showed" },
+          { label: "November Assessments Hosted", value: "1 (QuantVue)" },
+          { label: "November Deals", value: "0" }
+        ],
+        footnote: "First booking attributed to TikTok, and it went straight to a hosted assessment (QuantVue)."
+      },
+      {
+        name: "Referral", tagClass: "referral", booked: "-", showed: "-",
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
+        details: [
+          { label: "November Assessments Hosted", value: "1 (Factory Direct Blinds)" },
+          { label: "November Deals", value: "0" }
+        ],
+        footnote: "1 hosted assessment from a referral (Factory Direct Blinds). No direct cost."
+      }
+    ],
+    bookedBySource: [
+      { source: "Meta", tagClass: "meta", booked: 24, showed: 16, share: 47.1 },
+      { source: "Unattributed", tagClass: "other", booked: 16, showed: 15, share: 31.4 },
+      { source: "Ikoni Digital", tagClass: "cold", booked: 6, showed: 4, share: 11.8 },
+      { source: "Next Level Leads", tagClass: "cold", booked: 1, showed: 1, share: 2.0 },
+      { source: "Organic", tagClass: "organic", booked: 1, showed: 1, share: 2.0 },
+      { source: "TikTok", tagClass: "other", booked: 1, showed: 1, share: 2.0 },
+      { source: "RevCadence", tagClass: "cold", booked: 1, showed: 0, share: 2.0 },
+      { source: "Wolfscale", tagClass: "cold", booked: 1, showed: 0, share: 2.0 }
+    ],
+    leadGenSummary: "9 booked / 5 showed / 3 assessments hosted (Ikoni + Next Level Leads + RevCadence + Wolfscale)",
+    noShowBySource: [
+      { source: "RevCadence", tagClass: "cold", booked: 1, noShows: 1, rate: "100%" },
+      { source: "Wolfscale", tagClass: "cold", booked: 1, noShows: 1, rate: "100%" },
+      { source: "Meta", tagClass: "meta", booked: 24, noShows: 8, rate: "33.3%" },
+      { source: "Ikoni Digital", tagClass: "cold", booked: 6, noShows: 2, rate: "33.3%" },
+      { source: "Unattributed", tagClass: "other", booked: 16, noShows: 1, rate: "6.3%" },
+      { source: "Next Level Leads", tagClass: "cold", booked: 1, noShows: 0, rate: "0%" },
+      { source: "Organic", tagClass: "organic", booked: 1, noShows: 0, rate: "0%" },
+      { source: "TikTok", tagClass: "other", booked: 1, noShows: 0, rate: "0%" }
+    ],
+    noShowSummary: "Overall: 13 of 51 (25.5%)",
+    cacByChannel: [
+      { channel: "Hampton", tagClass: "hampton", deals: 1, spend: "$825", cac: "$825", cacColor: "var(--success)" },
+      { channel: "Next Level Leads", tagClass: "cold", deals: 1, spend: "$240", cac: "Commission pending", cacColor: "var(--text-muted)" },
+      { channel: "Meta Ads", tagClass: "meta", deals: 2, spend: "$17,376", cac: "$8,688", cacColor: "var(--error)" },
+      { channel: "Board of Advisors", tagClass: "hampton", deals: 0, spend: "$1,667", cac: "N/A", cacColor: "var(--error)" },
+      { channel: "Ikoni Digital", tagClass: "cold", deals: 0, spend: "$1,300", cac: "N/A", cacColor: "var(--error)" },
+      { channel: "Google Ads", tagClass: "google", deals: 0, spend: "$494", cac: "N/A", cacColor: "var(--error)" }
+    ],
+    cacSummary: { label: "Blended CAC (All 5 Deals)", value: "$4,380" }
   }
+
 };
 
-const monthOrder = ['mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct'];
+const monthOrder = ['mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov'];
 
 // ===== UTILITY FUNCTIONS =====
 function fmt(n) { return n.toLocaleString('en-US'); }
@@ -2536,7 +2240,7 @@ function toggleDetail(row) {
 var l90Avgs = null;
 function getL90Avgs() {
   if (l90Avgs) return l90Avgs;
-  var keys = ['aug','sep','oct'];
+  var keys = L90_KEYS;
   var b=0,s=0,a=0,dc=0,r=0;
   keys.forEach(function(k){ var m=months[k]; b+=m.booked; s+=m.showed; a+=m.assessments; dc+=m.dealCount; r+=m.revenue; });
   l90Avgs = {
@@ -2570,7 +2274,7 @@ function renderMonthTab(key) {
   var idx = monthOrder.indexOf(key);
   var prev = idx > 0 ? months[monthOrder[idx - 1]] : null;
   var hasMoM = !!prev;
-  var inL90 = ['aug','sep','oct'].indexOf(key) >= 0;
+  var inL90 = L90_KEYS.indexOf(key) >= 0;
   var avg = inL90 ? getL90Avgs() : null;
 
   var html = '';
@@ -2599,7 +2303,7 @@ function renderMonthTab(key) {
   html += '</div>';
 
   // Show Rate
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:#33bbee">' + pct(d.showRate) + '</div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + pct(d.showRate) + '</div>';
   html += '<div class="hero-stat-label">Show Rate</div>';
   if (hasMoM) html += heroMomBadge(d.showRate, prev.showRate, true);
   if (avg) html += l90Badge(d.showRate, avg.showRate, true);
@@ -2607,7 +2311,7 @@ function renderMonthTab(key) {
 
   // Assessments
   html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--warning)">' + d.assessments + '</div>';
-  html += '<div class="hero-stat-label">Assessments Closed</div>';
+  html += '<div class="hero-stat-label">' + (HOSTED_KEYS.indexOf(key) >= 0 ? 'Assessments Hosted' : 'Assessments Closed') + '</div>';
   if (hasMoM) html += heroMomBadge(d.assessments, prev.assessments, false);
   if (avg) html += l90Badge(d.assessments, avg.assessments, false);
   html += '</div>';
@@ -2662,6 +2366,7 @@ function renderMonthTab(key) {
   // KEY METRIC CARDS
   var showRateColor = d.showRate >= 80 ? 'var(--success)' : d.showRate >= 70 ? 'var(--warning)' : 'var(--error)';
   html += '<div class="metric-grid">';
+  if (d.rebookings) html += '<div class="metric-card"><div class="metric-card-value">' + d.rebookings + '</div><div class="metric-card-label">Rebookings Recovered</div><div class="metric-card-sub">Earlier D1s rebooked through follow-up. Not counted as new D1s or in any cost metric.</div></div>';
   html += '<div class="metric-card"><div class="metric-card-value" style="color:' + showRateColor + '">' + pct(d.showRate) + '</div><div class="metric-card-label">Show Rate</div>';
   html += '<div class="metric-card-sub">' + d.showed + ' of ' + d.booked + ' showed';
   if (hasMoM) html += inlineMomBadge(d.showRate, prev.showRate, true);
@@ -2777,8 +2482,7 @@ function renderMonthTab(key) {
     html += '</div>';
   }
 
-  // ASSESSMENTS BY SOURCE + CALL OUTCOMES (two col)
-  html += '<div class="two-col">';
+  // ASSESSMENTS BY SOURCE
 
   // Assessments by Source
   html += '<div class="section">';
@@ -2804,16 +2508,6 @@ function renderMonthTab(key) {
   });
   html += '</tbody></table></div>';
 
-  // Call Outcomes (doughnut)
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon red">&#128200;</div><div><div class="section-title">Call Outcomes</div><div class="section-subtitle">No-show rate: ';
-  var nsBadge = d.noShowRate <= 15 ? 'good' : d.noShowRate <= 20 ? 'warn' : 'bad';
-  html += '<span class="rate-badge ' + nsBadge + '">' + pct(d.noShowRate) + '</span>';
-  html += '</div></div></div>';
-  html += '<div class="chart-container"><canvas id="chart-outcomes-' + key + '"></canvas></div>';
-  html += '</div>';
-
-  html += '</div>'; // end two-col
 
   // DEALS CLOSED
   html += '<div class="section">';
@@ -2874,231 +2568,243 @@ function renderMonthTab(key) {
   return html;
 }
 
+const INSIGHTS = {"cohort_n": 253, "cohort_closed": 71, "cohort_rate": 28.1, "byRevenue": [{"label": "Under $600K", "n": 51, "closed": 16, "rate": 31.4, "avgDeal": 5419, "rev": 86700}, {"label": "$600K - $1.2M", "n": 30, "closed": 7, "rate": 23.3, "avgDeal": 5829, "rev": 40800}, {"label": "$1.2M - $6M", "n": 74, "closed": 21, "rate": 28.4, "avgDeal": 5900, "rev": 123900}, {"label": "$6M - $60M", "n": 59, "closed": 20, "rate": 33.9, "avgDeal": 6875, "rev": 137500}, {"label": "$60M+", "n": 14, "closed": 4, "rate": 28.6, "avgDeal": 7660, "rev": 38300}, {"label": "Not disclosed", "n": 25, "closed": 3, "rate": 12.0, "avgDeal": 6262, "rev": 25050}], "bySpend": [{"label": "Under $5K", "n": 27, "closed": 8, "rate": 29.6, "avgDeal": 5125, "rev": 41000}, {"label": "$5K - $25K", "n": 62, "closed": 18, "rate": 29.0, "avgDeal": 5350, "rev": 96300}, {"label": "$25K - $100K", "n": 49, "closed": 19, "rate": 38.8, "avgDeal": 6675, "rev": 133500}, {"label": "$100K+", "n": 15, "closed": 6, "rate": 40.0, "avgDeal": 8433, "rev": 50600}, {"label": "Not disclosed", "n": 100, "closed": 20, "rate": 20.0, "avgDeal": 6231, "rev": 130850}], "bySource": [{"label": "Meta", "n": 59, "closed": 21, "rate": 35.6, "avgDeal": 6117, "rev": 128450}, {"label": "Unattributed", "n": 14, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "Referral", "n": 9, "closed": 2, "rate": 22.2, "avgDeal": 5150, "rev": 10300}, {"label": "Ikoni Digital", "n": 7, "closed": 1, "rate": 14.3, "avgDeal": 5250, "rev": 10500}, {"label": "Hampton", "n": 7, "closed": 2, "rate": 28.6, "avgDeal": 9200, "rev": 18400}, {"label": "Cold Outreach", "n": 6, "closed": 1, "rate": 16.7, "avgDeal": 4900, "rev": 4900}, {"label": "Wolfscale", "n": 5, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "Google", "n": 5, "closed": 3, "rate": 60.0, "avgDeal": 5967, "rev": 17900}, {"label": "Organic", "n": 4, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "Next Level Leads", "n": 3, "closed": 2, "rate": 66.7, "avgDeal": 4450, "rev": 8900}, {"label": "Deal Force", "n": 2, "closed": 1, "rate": 50.0, "avgDeal": 5500, "rev": 5500}, {"label": "IG / Organic", "n": 2, "closed": 2, "rate": 100.0, "avgDeal": 4400, "rev": 8800}, {"label": "Board of Advisors", "n": 1, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "Personal Connection", "n": 1, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "ChatGPT", "n": 1, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "Centauri Marketing", "n": 1, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}, {"label": "TikTok", "n": 1, "closed": 0, "rate": 0.0, "avgDeal": 0, "rev": 0}], "src_n": 128, "src_closed": 35, "byAge": [{"label": "Under 2 years", "n": 4, "closed": 2, "rate": 50.0, "avgDeal": 5200, "rev": 10400}, {"label": "2 - 5 years", "n": 17, "closed": 2, "rate": 11.8, "avgDeal": 6500, "rev": 13000}, {"label": "6 - 10 years", "n": 32, "closed": 11, "rate": 34.4, "avgDeal": 5536, "rev": 60900}, {"label": "11+ years", "n": 74, "closed": 20, "rate": 27.0, "avgDeal": 6686, "rev": 147100}, {"label": "Not disclosed", "n": 126, "closed": 36, "rate": 28.6, "avgDeal": 6135, "rev": 220850}], "age_known": 127, "lag": [{"label": "Same month", "n": 38, "pct": 53.5}, {"label": "1 month", "n": 24, "pct": 33.8}, {"label": "2 months", "n": 3, "pct": 4.2}, {"label": "3+ months", "n": 6, "pct": 8.5}], "lag_n": 71, "lag_neg": 0, "cohorts": [{"month": "Jan", "n": 31, "closed": 10, "rate": 32.3, "basis": "onboarding form"}, {"month": "Feb", "n": 23, "closed": 10, "rate": 43.5, "basis": "onboarding form"}, {"month": "Mar", "n": 23, "closed": 4, "rate": 17.4, "basis": "onboarding form"}, {"month": "Apr", "n": 20, "closed": 6, "rate": 30.0, "basis": "onboarding form"}, {"month": "May", "n": 19, "closed": 4, "rate": 21.1, "basis": "onboarding form"}, {"month": "Jun", "n": 6, "closed": 2, "rate": 33.3, "basis": "onboarding form"}, {"month": "Jul", "n": 30, "closed": 8, "rate": 26.7, "basis": "scorecard list"}, {"month": "Aug", "n": 20, "closed": 6, "rate": 30.0, "basis": "verified hosted"}, {"month": "Sep", "n": 27, "closed": 6, "rate": 22.2, "basis": "verified hosted"}, {"month": "Oct", "n": 33, "closed": 14, "rate": 42.4, "basis": "verified hosted"}, {"month": "Nov", "n": 21, "closed": 1, "rate": 4.8, "basis": "verified hosted"}], "d1_n": 699, "d1ByRevenue": [{"label": "Under $600K", "d1": 147, "assessed": 26, "closed": 9, "toAssess": 17.7, "toDeal": 6.1}, {"label": "$600K - $1.2M", "d1": 99, "assessed": 24, "closed": 7, "toAssess": 24.2, "toDeal": 7.1}, {"label": "$1.2M - $6M", "d1": 121, "assessed": 36, "closed": 14, "toAssess": 29.8, "toDeal": 11.6}, {"label": "$6M - $60M", "d1": 66, "assessed": 23, "closed": 9, "toAssess": 34.8, "toDeal": 13.6}, {"label": "$60M+", "d1": 16, "assessed": 7, "closed": 2, "toAssess": 43.8, "toDeal": 12.5}, {"label": "Not disclosed", "d1": 250, "assessed": 33, "closed": 5, "toAssess": 13.2, "toDeal": 2.0}], "d1BySpend": [{"label": "Under $5K", "d1": 127, "assessed": 18, "closed": 4, "toAssess": 14.2, "toDeal": 3.1}, {"label": "$5K - $25K", "d1": 142, "assessed": 43, "closed": 14, "toAssess": 30.3, "toDeal": 9.9}, {"label": "$25K - $100K", "d1": 97, "assessed": 39, "closed": 17, "toAssess": 40.2, "toDeal": 17.5}, {"label": "$100K+", "d1": 52, "assessed": 13, "closed": 5, "toAssess": 25.0, "toDeal": 9.6}, {"label": "Not disclosed", "d1": 281, "assessed": 36, "closed": 6, "toAssess": 12.8, "toDeal": 2.1}], "rev_cov": 228, "spend_cov": 153, "t": {"spend": "A brand spending <strong>$25K to $100K a month</strong> on ads closes at <strong>17.5%</strong> of D1s. A brand spending <strong>under $5K</strong> closes at <strong>3.1%</strong>. That is a 6x gap, and the under $5K group is 127 of our 699 D1s this year (18%). Most of the gap opens before the assessment: only 14.2% of them reach one, against 40.2%.", "spendNext": "add an ad spend floor to the booking form, or route sub $5K spenders to a lighter path.", "revenue": "Once a brand is assessed, revenue moves the odds only modestly: the bands close between <strong>23.3% and 33.9%</strong> with no steady climb. What revenue does change is who gets that far (<strong>17.7%</strong> of D1s under $600K reach an assessment, against <strong>43.8%</strong> at $60M+) and what they pay: average first-month deal size climbs from <strong>$5,419</strong> to <strong>$7,660</strong>.", "revenueNext": "use revenue to prioritize follow-up and set pricing expectations rather than to disqualify at the assessment stage.", "source": "From July through November, <strong>Meta</strong> assessments closed at <strong>35.6%</strong> (21 of 59). Every other source has fewer than ten assessments in this window, so those rates are shown for reference, not as conclusions. Earlier months are left out because assessment sources were not recorded brand by brand before July.", "sourceNext": "keep recording a source on every hosted assessment so this view can extend to a full year.", "speed": "<strong>53.5%</strong> of closes are recorded in the same calendar month as the assessment and <strong>87.3%</strong> by the end of the following month. This is measured in calendar months, not days, because deal dates are only known by month. On that basis November's 4.8% is a young cohort: August through October have reached 32.5%.", "speedNext": "add signed dates to closed deals so this can be measured in days from the D1 and from the assessment.", "cohort": "August through October assessments have closed at <strong>32.5%</strong> so far. November sits at 4.8%, and most deals are recorded in the same or the following calendar month as the assessment, so November is still open.", "cohortNext": "judge November's close rate at the end of December, not today.", "age": "Among brands with a verified founding year, those in business <strong>6 to 10 years close at 34.4%</strong> and those at 11+ years at 27.0%. Brands 2 to 5 years old closed 2 of 17. Half the cohort still has no verified founding year, so this is a lead to follow rather than a rule.", "ageNext": "finish the founding-year research for the remaining brands before acting on this one.", "method": "The cohort is every brand assessed in 2026 (253). January through June come from onboarding questionnaires, July from the scorecard's assessment list, and August through November from verified hosted assessments. A brand counts as closed if it appears in the confirmed deals list through November. Revenue is known for 228 brands and ad spend band for 153; the rest are left out of those charts rather than guessed. June is underrepresented because the questionnaire changed over that month. D1 rates use 699 net new D1s from the tracker and match to assessments by website, so they are best read as comparisons between bands. Timing is measured in calendar months."}, "actions": []};
+
+// ===== CHANNEL ROLLUP (computed from month data) =====
+var L90_KEYS = ['sep', 'oct', 'nov'];
+var L90_LABELS = ['Sep', 'Oct', 'Nov'];
+var HOSTED_KEYS = ['aug', 'sep', 'oct', 'nov'];
+var CH_ALIAS = {
+  'Meta Ads': 'Meta', 'Google Ads': 'Google', 'Cold Outreach (COS)': 'Cold Outreach',
+  'Organic / Other': 'Organic / Unattributed', 'Organic': 'Organic / Unattributed', 'Unattributed': 'Organic / Unattributed',
+  'IG / Organic': 'Organic / Unattributed', 'Organic/N/A': 'Organic / Unattributed', 'N/A': 'Organic / Unattributed',
+  'No UTM': 'Organic / Unattributed', 'UI Website': 'Organic / Unattributed', 'Email': 'Organic / Unattributed',
+  'Personal Referral': 'Referral', 'Personal Connection': 'Personal Relationship'
+};
+var CH_ENDED = { 'Wolfscale': 1, 'Cold Outreach': 1, 'Centauri Marketing': 1, 'PR': 1, 'NuOpp': 1 };
+function chName(n) { return CH_ALIAS[n] || n; }
+function rollup(keys) {
+  var R = {};
+  function g(n) { n = chName(n); if (!R[n]) R[n] = { name: n, spend: 0, booked: 0, showed: 0, assess: 0, deals: 0, rev: 0, pending: false }; return R[n]; }
+  keys.forEach(function(k) {
+    var m = months[k];
+    (m.investDetails || []).forEach(function(x) {
+      var c = g(x.name);
+      if (typeof x.total === 'number') c.spend += x.total;
+      if (x.totalDisplay) c.pending = true;
+      if (typeof x.booked === 'number') c.booked += x.booked;
+      if (typeof x.showed === 'number') c.showed += x.showed;
+    });
+    Object.keys(m.assessBySource || {}).forEach(function(s) { g(s).assess += m.assessBySource[s]; });
+    (m.dealsList || []).forEach(function(d) { if (d.suffix === ' upsell') return; var c = g(d.source); c.deals += 1; c.rev += d.amount; });
+  });
+  return Object.keys(R).map(function(k) { return R[k]; });
+}
+function sumMonths(keys) {
+  var t = { booked: 0, showed: 0, assessments: 0, dealCount: 0, revenue: 0, newRev: 0, totalInvest: 0, views: 0, subs: 0 };
+  keys.forEach(function(k) {
+    var m = months[k];
+    t.booked += m.booked; t.showed += m.showed; t.assessments += m.assessments; t.dealCount += m.dealCount;
+    t.revenue += m.revenue; t.totalInvest += m.totalInvest; t.views += m.typeform.views; t.subs += m.typeform.subs;
+    (m.dealsList || []).forEach(function(d) { if (d.suffix !== ' upsell') t.newRev += d.amount; });
+  });
+  t.showRate = t.showed / t.booked * 100; t.showedToAssess = t.assessments / t.showed * 100;
+  t.assessCloseRate = t.dealCount / t.assessments * 100; t.avgDeal = t.newRev / t.dealCount;
+  t.costPerBooked = t.totalInvest / t.booked; t.blendedCAC = t.totalInvest / t.dealCount; t.tfOverall = t.subs / t.views * 100;
+  return t;
+}
+function channelVerdict(c, blendedCAC) {
+  if (CH_ENDED[c.name]) return ['ended', 'Ended'];
+  if (c.spend === 0 && !c.pending) return ['free', 'No cost'];
+  if (c.deals > 0) return (c.spend / c.deals <= blendedCAC) ? ['scale', 'Scale'] : ['keep', 'Keep'];
+  if (c.assess > 0) return ['watch', 'Watch'];
+  return ['cut', 'Review'];
+}
+function channelTable(keys, showVerdict) {
+  var rows = rollup(keys).filter(function(c) { return c.spend > 0 || c.booked > 0 || c.assess > 0 || c.deals > 0 || c.pending; });
+  var tot = sumMonths(keys);
+  rows.sort(function(a, b) { return (b.spend - a.spend) || (b.rev - a.rev) || (b.booked - a.booked); });
+  var h = '<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Channel</th><th class="num">Spend</th><th class="num">D1s</th><th class="num">Show rate</th><th class="num">Cost / D1</th><th class="num">Assessments</th><th class="num">Deals</th><th class="num">Revenue</th><th class="num">CAC</th>' + (showVerdict ? '<th>Read</th>' : '') + '</tr></thead><tbody>';
+  var anyPending = false;
+  rows.forEach(function(c) {
+    if (c.pending) anyPending = true;
+    var spend = fmtD(Math.round(c.spend)) + (c.pending ? '*' : '');
+    var show = c.booked > 0 ? pct(c.showed / c.booked * 100) : '-';
+    var cpd = (c.booked > 0 && c.spend > 0) ? fmtD(Math.round(c.spend / c.booked)) : (c.booked > 0 ? '$0' : '-');
+    var cac = c.deals > 0 ? fmtD(Math.round(c.spend / c.deals)) + (c.pending ? '*' : '') : (c.spend > 0 ? '<span style="color:var(--error)">No deals</span>' : '-');
+    h += '<tr><td><span class="source-tag ' + sourceTagClass(c.name) + '">' + c.name + '</span></td>';
+    h += '<td class="num">' + spend + '</td><td class="num">' + (c.booked || '-') + '</td><td class="num">' + show + '</td><td class="num">' + cpd + '</td>';
+    h += '<td class="num">' + (c.assess || '-') + '</td><td class="num">' + (c.deals || '-') + '</td><td class="num">' + (c.rev ? fmtD(c.rev) : '-') + '</td><td class="num">' + cac + '</td>';
+    if (showVerdict) { var v = channelVerdict(c, tot.blendedCAC); h += '<td><span class="pill ' + v[0] + '">' + v[1] + '</span></td>'; }
+    h += '</tr>';
+  });
+  var rs = { spend: 0, booked: 0, showed: 0, assess: 0, deals: 0, rev: 0 };
+  rows.forEach(function(c) { rs.spend += c.spend; rs.booked += c.booked; rs.showed += c.showed; rs.assess += c.assess; rs.deals += c.deals; rs.rev += c.rev; });
+  h += '<tr class="total"><td>Total</td><td class="num">' + fmtD(Math.round(rs.spend)) + (anyPending ? '*' : '') + '</td><td class="num">' + rs.booked + '</td><td class="num">' + pct(rs.showed / rs.booked * 100) + '</td><td class="num">' + fmtD(Math.round(rs.spend / rs.booked)) + '</td><td class="num">' + rs.assess + '</td><td class="num">' + rs.deals + '</td><td class="num">' + fmtD(rs.rev) + '</td><td class="num">' + fmtD(Math.round(rs.spend / rs.deals)) + '</td>' + (showVerdict ? '<td></td>' : '') + '</tr>';
+  h += '</tbody></table></div>';
+  if (anyPending) h += '<p class="fine">* One or more invoices for this channel are still outstanding and are excluded, so spend and CAC are understated.</p>';
+  var gaps = [];
+  if (rs.booked !== tot.booked) gaps.push(rs.booked + ' of ' + tot.booked + ' D1s are allocated to a channel');
+  if (Math.abs(rs.spend - tot.totalInvest) > 0.5) gaps.push('channel spend totals ' + fmtD(Math.round(rs.spend)) + ' against ' + fmtD(Math.round(tot.totalInvest)) + ' in the published monthly totals');
+  if (rs.assess !== tot.assessments) gaps.push(rs.assess + ' of ' + tot.assessments + ' assessments carry a channel');
+  if (gaps.length) h += '<p class="fine">Reconciliation note: the earliest monthly tabs were built before per-channel tracking was complete, so ' + gaps.join('; ') + '.</p>';
+  return h;
+}
+function ibars(rows, valKey, fmtFn, subFn, smallKey, smallMin) {
+  var max = 0; rows.forEach(function(r) { if (r[valKey] > max) max = r[valKey]; });
+  var h = '';
+  rows.forEach(function(r) {
+    var v = r[valKey], w = max ? Math.max(1.5, v / max * 100) : 1.5;
+    var small = smallKey && r[smallKey] < smallMin;
+    var cls = small ? ' dim' : (v === max ? ' top' : '');
+    h += '<div class="ibar"><div class="ibar-label">' + r.label + '</div><div class="ibar-track"><div class="ibar-fill' + cls + '" style="width:' + w.toFixed(1) + '%"></div></div>';
+    h += '<div class="ibar-val">' + fmtFn(v) + '<small>' + subFn(r) + (small ? ' · small sample' : '') + '</small></div></div>';
+  });
+  return h;
+}
+function takeaway(body, next) {
+  return '<div class="takeaway"><span class="takeaway-tag">So what</span><p>' + body + (next ? '<span class="next"><strong>Next step:</strong> ' + next + '</span>' : '') + '</p></div>';
+}
+function known(rows) { return rows.filter(function(r) { return r.label !== 'Not disclosed'; }); }
+function cohortTable(rows) {
+  var h = '<table class="data-table"><thead><tr><th>Assessment month</th><th class="num">Brands assessed</th><th class="num">Closed so far</th><th class="num">Close rate</th><th>Basis</th></tr></thead><tbody>';
+  rows.forEach(function(c) {
+    var bg = c.rate >= 35 ? 'rgba(18,161,80,.12)' : c.rate >= 22 ? 'rgba(36,131,196,.12)' : 'rgba(217,138,0,.14)';
+    h += '<tr><td style="font-weight:700">' + c.month + ' 2026</td><td class="num">' + c.n + '</td><td class="num">' + c.closed + '</td><td class="num"><span class="cohort-cell" style="background:' + bg + '">' + pct(c.rate) + '</span></td><td style="font-size:12px;color:var(--steel)">' + c.basis + '</td></tr>';
+  });
+  return h + '</tbody></table>';
+}
+
 // ===== RENDER L90 TAB =====
 function renderL90Tab() {
-  // L90 = Aug + Sep + Oct
-  var l90Keys = ['aug', 'sep', 'oct'];
-  var l90 = {
-    booked: 194, showed: 147, showRate: 75.8,
-    assessments: 80, showedToAssess: 54.4,
-    dealCount: 30, revenue: 178500, avgDeal: 5858,
-    totalInvest: 71838.26, costPerBooked: 370.30, blendedCAC: 2395,
-    assessCloseRate: 37.5,
-    typeform: { views: 1835, starts: 709, subs: 266, overall: 14.5 }
-  };
-
+  var l90 = sumMonths(L90_KEYS);
   var html = '';
-
-  // HERO
-  html += '<div class="hero l90-hero">';
-  html += '<div class="hero-grid"></div>';
-  html += '<div class="hero-content">';
-  html += '<div class="badge">L90 ANALYTICS</div>';
-  html += '<h1>Last 90 Days <span>Analytics View</span></h1>';
-  html += '<p class="hero-subtitle">Aggregated data from August + September + October 2026</p>';
+  html += '<div class="hero l90-hero"><div class="hero-content">';
+  html += '<div class="badge">Last 90 Days</div>';
+  html += '<h1>The last 90 days, <span>channel by channel</span></h1>';
+  html += '<p class="hero-subtitle">' + L90_KEYS.map(function(k) { return months[k].label.split(' ')[0]; }).join(', ') + ' 2026 combined. Every figure is computed from the monthly tabs.</p>';
   html += '<div class="hero-stats">';
-  html += '<div class="hero-stat"><div class="hero-stat-value cyan">' + l90.booked + '</div><div class="hero-stat-label">Booked Calls</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--brand-primary-light)">' + l90.showed + '</div><div class="hero-stat-label">Showed Calls</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:#33bbee">' + pct(l90.showRate) + '</div><div class="hero-stat-label">Show Rate</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--warning)">' + l90.assessments + '</div><div class="hero-stat-label">Assessments</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value green">' + l90.dealCount + '</div><div class="hero-stat-label">Deals Closed</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--success);font-size:28px">' + fmtD(l90.revenue) + '</div><div class="hero-stat-label">L90 Revenue</div></div>';
-  html += '</div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + l90.booked + '</div><div class="hero-stat-label">Net new D1s booked</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + pct(l90.showRate) + '</div><div class="hero-stat-label">Show rate</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + l90.assessments + '</div><div class="hero-stat-label">Assessments hosted</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value green">' + l90.dealCount + '</div><div class="hero-stat-label">Deals closed</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value green">' + fmtD(l90.revenue) + '</div><div class="hero-stat-label">Month 1 contract revenue</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + fmtD(Math.round(l90.blendedCAC)) + '</div><div class="hero-stat-label">Blended CAC</div></div>';
+  html += '</div></div></div>';
 
-  // Second row of hero stats
-  html += '<div class="hero-stats" style="margin-top:16px">';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--warning);font-size:28px">' + fmtDec(l90.totalInvest) + '</div><div class="hero-stat-label">Total Investment</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--cyan-accent);font-size:28px">' + fmtDec(l90.costPerBooked) + '</div><div class="hero-stat-label">Cost / Booked</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--brand-primary-light);font-size:28px">' + fmtDec(l90.blendedCAC) + '</div><div class="hero-stat-label">Blended CAC</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--success);font-size:28px">' + fmtD(l90.avgDeal) + '</div><div class="hero-stat-label">Avg Deal Size</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value" style="color:var(--success);font-size:28px">' + pct(l90.showedToAssess) + '</div><div class="hero-stat-label">Showed to Assessment</div></div>';
-  html += '<div class="hero-stat"><div class="hero-stat-value green" style="font-size:28px">' + pct(l90.assessCloseRate) + '</div><div class="hero-stat-label">Assessment Close Rate</div></div>';
-  html += '</div>';
-  html += '</div></div>';
-
-  // MAIN
   html += '<div class="main">';
-  html += '<div class="note-banner"><strong>L90 Analytics:</strong> Covers August, September, and October 2026. All three months use verified hosted assessments. October invoices for Wolfscale, RevCadence and Next Level Leads are still outstanding and excluded from totals, so October investment and CAC are understated. PR was discontinued after August; Cold Outreach and Wolfscale ended after September and October respectively.</div>';
+  var pend = L90_KEYS.some(function(k) { return months[k].isEstimate; });
+  if (pend) html += '<div class="note-banner"><strong>Heads up:</strong> some October lead gen invoices are still outstanding and are excluded from totals, so investment and CAC here are understated.</div>';
 
-  // TREND CHARTS SECTION
-  // Chart 1: Pipeline Trend
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon blue">&#9660;</div><div><div class="section-title">Pipeline Trend</div><div class="section-subtitle">Booked, Showed, Assessments, and Deals (Aug - Oct 2026)</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-pipeline-trend"></canvas></div>';
+  html += '<div class="section"><div class="eyebrow">Channel scoreboard</div>';
+  html += '<div class="section-header"><div><div class="section-title">Where the last 90 days of spend went, and what came back</div><div class="section-subtitle">Spend, net new D1s, hosted assessments and closed deals by channel</div></div></div>';
+  html += channelTable(L90_KEYS, true);
+  html += '<p class="fine"><strong>How to read the last column:</strong> Scale = closed deals at or below the blended CAC. Keep = closing, but above blended CAC. Watch = producing assessments with no closed deal yet. Review = spend with no assessments. Ended = partnership already wound down.</p>';
   html += '</div>';
 
-  // Chart 2: Revenue & Avg Deal
-  html += '<div class="two-col">';
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon green">&#128176;</div><div><div class="section-title">Revenue Trend</div><div class="section-subtitle">Monthly revenue and avg deal size</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-revenue-trend"></canvas></div>';
+  html += '<div class="section"><div class="eyebrow">Assessment cohorts</div>';
+  html += '<div class="section-header"><div><div class="section-title">How each month of assessments is converting</div><div class="section-subtitle">Each row follows the brands assessed that month and counts every deal they have closed since</div></div></div>';
+  html += cohortTable(INSIGHTS.cohorts.filter(function(c) { return ['Aug', 'Sep', 'Oct', 'Nov'].indexOf(c.month) >= 0; }));
+  html += takeaway(INSIGHTS.t.cohort, INSIGHTS.t.cohortNext);
   html += '</div>';
 
-  // Chart 3: Efficiency Metrics
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon purple">&#128202;</div><div><div class="section-title">Efficiency Metrics</div><div class="section-subtitle">Show Rate, Assessment Rate, Close Rate, No-Show Rate</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-efficiency-trend"></canvas></div>';
-  html += '</div>';
-  html += '</div>';
-
-  // Chart 4: Cost Metrics
-  html += '<div class="two-col">';
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon gold">&#128178;</div><div><div class="section-title">Cost Metrics Trend</div><div class="section-subtitle">Investment, Cost/Booked, CAC</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-cost-trend"></canvas></div>';
-  html += '</div>';
-
-  // Chart 5: Typeform Funnel Trend
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon cyan-bg">&#128203;</div><div><div class="section-title">Typeform Funnel Trend</div><div class="section-subtitle">Views, Starts, Submissions over time</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-typeform-trend"></canvas></div>';
-  html += '</div>';
-  html += '</div>';
-
-  // SOURCE PERFORMANCE RANKINGS
-  html += '<div class="two-col">';
-
-  // Top Assessment Sources
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon purple">&#127942;</div><div><div class="section-title">Top Assessment Sources</div><div class="section-subtitle">L90 (Aug - Oct 2026)</div></div></div>';
-  var assessSources = [
-    { name: "Meta", count: 42 },
-    { name: "Organic/N/A", count: 12 },
-    { name: "Referral", count: 6 },
-    { name: "Hampton", count: 5 },
-    { name: "Cold Outreach", count: 4 },
-    { name: "Google", count: 2 },
-    { name: "Deal Force", count: 2 },
-    { name: "Next Level Leads", count: 2 },
-    { name: "Ikoni Digital", count: 2 },
-    { name: "Wolfscale", count: 1 },
-    { name: "ChatGPT", count: 1 },
-    { name: "Centauri Marketing", count: 1 }
+  html += '<div class="section"><div class="eyebrow">Month over month</div>';
+  html += '<div class="section-header"><div><div class="section-title">Key metrics across the period</div><div class="section-subtitle">With the 90 day average</div></div></div>';
+  var defs = [
+    ['Booked D1s', function(m) { return m.booked; }, 'n'], ['Showed', function(m) { return m.showed; }, 'n'], ['Show Rate', function(m) { return m.showRate; }, '%'],
+    ['Assessments', function(m) { return m.assessments; }, 'n'], ['Showed-to-Assess', function(m) { return m.showedToAssess; }, '%'], ['Assess Close Rate', function(m) { return m.assessCloseRate; }, '%'],
+    ['Deals Closed', function(m) { return m.dealCount; }, 'n'], ['Revenue', function(m) { return m.revenue; }, '$'], ['Avg Deal', function(m) { return m.avgDeal; }, '$'],
+    ['Total Investment', function(m) { return m.totalInvest; }, '$'], ['Cost / D1', function(m) { return m.costPerBooked; }, '$'], ['Blended CAC', function(m) { return m.blendedCAC; }, '$'],
+    ['No-Show Rate', function(m) { return m.noShowRate; }, '%'], ['Typeform Views', function(m) { return m.typeform.views; }, 'n'], ['Typeform Subs', function(m) { return m.typeform.subs; }, 'n'], ['TF Conversion', function(m) { return m.typeform.overall; }, '%']
   ];
-  html += '<table class="source-table"><thead><tr><th>Source</th><th class="right">Assessments</th><th></th></tr></thead><tbody>';
-  assessSources.forEach(function(s) {
-    var barW = Math.round(s.count / 42 * 100);
-    var tagCls = sourceTagClass(s.name);
-    html += '<tr><td><span class="source-tag ' + tagCls + '">' + s.name + '</span></td><td class="right">' + s.count + '</td>';
-    html += '<td><div class="bar-container"><div class="bar-fill ' + tagCls + '" style="width:' + barW + '%"></div></div></td></tr>';
-  });
-  html += '</tbody></table></div>';
-
-  // Top Revenue Sources
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon green">&#128176;</div><div><div class="section-title">Top Revenue Sources</div><div class="section-subtitle">L90 deals (Aug - Oct 2026)</div></div></div>';
-  var revSources = [
-    { name: "Meta", revenue: 97950, deals: 16 },
-    { name: "Hampton", revenue: 21800, deals: 3 },
-    { name: "Google", revenue: 13000, deals: 2 },
-    { name: "Ikoni Digital", revenue: 10500, deals: 2 },
-    { name: "Organic", revenue: 9800, deals: 2 },
-    { name: "Referral", revenue: 8300, deals: 2 },
-    { name: "Deal Force", revenue: 5500, deals: 1 },
-    { name: "Cold Outreach", revenue: 4900, deals: 1 },
-    { name: "Next Level Leads", revenue: 4000, deals: 1 }
-  ];
-  html += '<table class="source-table"><thead><tr><th>Source</th><th class="right">Revenue</th><th class="right">Deals</th></tr></thead><tbody>';
-  revSources.forEach(function(s) {
-    var tagCls = sourceTagClass(s.name);
-    html += '<tr><td><span class="source-tag ' + tagCls + '">' + s.name + '</span></td>';
-    html += '<td class="right" style="font-weight:700;color:var(--success)">' + fmtD(s.revenue) + '</td>';
-    html += '<td class="right">' + s.deals + '</td></tr>';
-  });
-  html += '</tbody></table></div>';
-
-  html += '</div>'; // end two-col
-
-  // FORECASTING SECTION
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon gold">&#128302;</div><div><div class="section-title">Trend Analysis and November Forecast</div><div class="section-subtitle">Based on L90 data (Aug - Oct 2026)</div></div></div>';
-
-  var forecasts = [
-    { metric: "Booked Calls", values: [52,70,72], unit: '', direction: 'up', severity: 'up-good', note: 'Third straight increase. Best month of the year.' },
-    { metric: "Show Rate", values: [71.2,75.7,79.2], unit: '%', direction: 'up', severity: 'up-good', note: 'Fourth straight improvement. Best of 2026.' },
-    { metric: "Assessments", values: [20,27,33], unit: '', direction: 'up', severity: 'up-good', note: 'Hosted assessments. Highest of any month.' },
-    { metric: "Assess Close Rate", values: [40.0,22.2,48.5], unit: '%', direction: 'up', severity: 'up-good', note: 'Best of the year. 16 of 33 hosted assessments closed.' },
-    { metric: "Deals Closed", values: [8,6,16], unit: '', direction: 'up', severity: 'up-good', note: 'More than double any prior month in the L90.' },
-    { metric: "Revenue", values: [52000,37100,89400], unit: '$', direction: 'up', severity: 'up-good', note: 'Record month. Up 141% from September.' },
-    { metric: "Avg Deal Size", values: [6156,6183,5588], unit: '$', direction: 'down', severity: 'stable', note: 'Down 10% on far higher volume. Nine deals under $5.5K.' },
-    { metric: "Blended CAC", values: [3201,4293,1279], unit: '$', direction: 'down', severity: 'up-good', note: 'Best of the year, but 3 partner invoices are still pending.' },
-    { metric: "Typeform Views", values: [1130,363,342], unit: '', direction: 'down', severity: 'stable', note: 'Stable at a normal level for a second month.' },
-    { metric: "Typeform Subs", values: [131,71,64], unit: '', direction: 'down', severity: 'stable', note: 'Down slightly but conversion holding near 19%.' }
-  ];
-
-  html += '<table class="forecast-table"><thead><tr><th>Metric</th><th class="right">Aug</th><th class="right">Sep</th><th class="right">Oct</th><th class="right">Trend</th><th>Assessment</th></tr></thead><tbody>';
-  forecasts.forEach(function(f) {
-    html += '<tr><td style="font-weight:600">' + f.metric + '</td>';
-    f.values.forEach(function(v) {
-      var display = f.unit === '$' ? fmtD(v) : f.unit === '%' ? pct(v) : fmt(v);
-      html += '<td class="right">' + display + '</td>';
-    });
-    var arrow = f.direction === 'up' ? '&#9650;' : f.direction === 'down' ? '&#9660;' : '&#9654;';
-    html += '<td class="right"><span class="trend-indicator ' + f.severity + '">' + arrow + '</span></td>';
-    html += '<td style="font-size:12px;color:var(--text-secondary)">' + f.note + '</td>';
-    html += '</tr>';
-  });
-  html += '</tbody></table>';
-  html += '</div>';
-
-  // MONTH-OVER-MONTH COMPARISON TABLE
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon blue">&#128203;</div><div><div class="section-title">Month-over-Month Comparison</div><div class="section-subtitle">Key metrics across L90 period with averages</div></div></div>';
-
-  var compRows = [
-    { label: 'Booked Calls', vals: [52,70,72], avg: 64.7, fmt: 'n' },
-    { label: 'Showed Calls', vals: [37,53,57], avg: 49.0, fmt: 'n' },
-    { label: 'Show Rate', vals: [71.2,75.7,79.2], avg: 75.4, fmt: '%' },
-    { label: 'Assessments', vals: [20,27,33], avg: 26.7, fmt: 'n' },
-    { label: 'Showed-to-Assess', vals: [54.1,50.9,57.9], avg: 54.3, fmt: '%' },
-    { label: 'Assess Close Rate', vals: [40.0,22.2,48.5], avg: 36.9, fmt: '%' },
-    { label: 'Deals Closed', vals: [8,6,16], avg: 10.0, fmt: 'n' },
-    { label: 'Revenue', vals: [52000,37100,89400], avg: 59500, fmt: '$' },
-    { label: 'Avg Deal', vals: [6156,6183,5588], avg: 5976, fmt: '$' },
-    { label: 'Total Investment', vals: [25608.46,25759.43,20470.37], avg: 23946.09, fmt: '$' },
-    { label: 'Cost/Booked', vals: [492.47,367.99,284.31], avg: 381.59, fmt: '$' },
-    { label: 'Blended CAC', vals: [3201,4293,1279], avg: 2924, fmt: '$' },
-    { label: 'No-Show Rate', vals: [28.8,24.3,20.8], avg: 24.6, fmt: '%' },
-    { label: 'Typeform Views', vals: [1130,363,342], avg: 611.7, fmt: 'n' },
-    { label: 'Typeform Subs', vals: [131,71,64], avg: 88.7, fmt: 'n' },
-    { label: 'TF Conversion', vals: [11.6,19.6,18.7], avg: 16.6, fmt: '%' }
-  ];
-
-  html += '<div style="overflow-x:auto"><table class="compare-table"><thead><tr><th>Metric</th><th>Aug</th><th>Sep</th><th>Oct</th><th class="avg-col">L90 Avg</th></tr></thead><tbody>';
-  compRows.forEach(function(r) {
-    html += '<tr><td>' + r.label + '</td>';
-    for (var i = 0; i < 3; i++) {
-      var v = r.vals[i];
-      var display = r.fmt === '$' ? fmtD(Math.round(v)) : r.fmt === '%' ? pct(v) : fmt(Math.round(v));
+  var badUp = ['No-Show Rate', 'Cost / D1', 'Blended CAC', 'Total Investment'];
+  html += '<div style="overflow-x:auto"><table class="compare-table"><thead><tr><th>Metric</th>' + L90_LABELS.map(function(l) { return '<th>' + l + '</th>'; }).join('') + '<th class="avg-col">L90 Avg</th></tr></thead><tbody>';
+  defs.forEach(function(d) {
+    var vals = L90_KEYS.map(function(k) { return d[1](months[k]); });
+    var f = function(v) { return d[2] === '$' ? fmtD(Math.round(v)) : d[2] === '%' ? pct(v) : fmt(Math.round(v * 10) / 10); };
+    html += '<tr><td>' + d[0] + '</td>';
+    vals.forEach(function(v, i) {
       var arrow = '';
       if (i > 0) {
-        var prev = r.vals[i-1];
-        var badUp = ['No-Show Rate', 'Cost/Booked', 'Blended CAC', 'Total Investment'].indexOf(r.label) >= 0;
-        var cls = '';
-        if (v > prev) cls = badUp ? 'down' : 'up';
-        else if (v < prev) cls = badUp ? 'up' : 'down';
-        else cls = 'flat';
-        var sym = v > prev ? '&#9650;' : v < prev ? '&#9660;' : '&#9654;';
-        arrow = ' <span class="mom-badge ' + cls + '" style="font-size:9px;padding:1px 4px">' + sym + '</span>';
+        var p = vals[i - 1], bad = badUp.indexOf(d[0]) >= 0;
+        var cls = v > p ? (bad ? 'down' : 'up') : v < p ? (bad ? 'up' : 'down') : 'flat';
+        arrow = ' <span class="mom-badge ' + cls + '" style="font-size:9px;padding:1px 5px">' + (v > p ? '&#9650;' : v < p ? '&#9660;' : '&#9654;') + '</span>';
       }
-      html += '<td>' + display + arrow + '</td>';
-    }
-    var avgDisplay = r.fmt === '$' ? fmtD(Math.round(r.avg)) : r.fmt === '%' ? pct(r.avg) : r.avg.toFixed(r.avg % 1 ? 1 : 0);
-    html += '<td class="avg-col">' + avgDisplay + '</td>';
-    html += '</tr>';
+      html += '<td>' + f(v) + arrow + '</td>';
+    });
+    var avg = vals.reduce(function(a, b) { return a + b; }, 0) / vals.length;
+    html += '<td class="avg-col">' + f(avg) + '</td></tr>';
   });
-  html += '</tbody></table></div>';
+  html += '</tbody></table></div></div>';
   html += '</div>';
+  return html;
+}
 
-  html += '</div>'; // end main
+// ===== RENDER INSIGHTS TAB =====
+function renderInsightsTab() {
+  var I = INSIGHTS, html = '';
+  html += '<div class="hero"><div class="hero-content">';
+  html += '<div class="badge">2026 Insights</div>';
+  html += '<h1>Who actually closes, <span>and where we lose them</span></h1>';
+  html += '<p class="hero-subtitle">Every brand assessed in 2026, followed through to a signed deal and cut by ad spend, revenue, source, company age and speed.</p>';
+  html += '<div class="hero-stats">';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + I.cohort_n + '</div><div class="hero-stat-label">Brands assessed in 2026</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value green">' + I.cohort_closed + '</div><div class="hero-stat-label">Have closed so far</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + pct(I.cohort_rate) + '</div><div class="hero-stat-label">Assessment close rate</div></div>';
+  html += '<div class="hero-stat"><div class="hero-stat-value">' + pct(I.lag[0].pct + I.lag[1].pct) + '</div><div class="hero-stat-label">Of closes land within one month</div></div>';
+  html += '</div></div></div>';
+  html += '<div class="main">';
+
+  // 1. AD SPEND
+  html += '<div class="section"><div class="eyebrow">01 · Ad spend</div>';
+  html += '<div class="section-header"><div><div class="section-title">Monthly ad spend is the strongest predictor we have</div><div class="section-subtitle">Self-reported at booking</div></div></div>';
+  html += '<div class="insight-grid"><div><div class="ibar-title">D1 to closed deal</div><div class="ibar-sub">Share of net new D1s that became a client</div>';
+  html += ibars(known(I.d1BySpend), 'toDeal', pct, function(r) { return r.closed + ' of ' + r.d1 + ' D1s'; }, 'd1', 20) + '</div>';
+  html += '<div><div class="ibar-title">Assessment close rate</div><div class="ibar-sub">Share of assessed brands that signed</div>';
+  html += ibars(known(I.bySpend), 'rate', pct, function(r) { return r.closed + ' of ' + r.n + ' assessed'; }, 'n', 10) + '</div></div>';
+  html += takeaway(I.t.spend, I.t.spendNext) + '</div>';
+
+  // 2. REVENUE
+  html += '<div class="section"><div class="eyebrow">02 · Revenue</div>';
+  html += '<div class="section-header"><div><div class="section-title">Revenue predicts who reaches an assessment, not who closes</div><div class="section-subtitle">Annual revenue, from the onboarding questionnaire where answered and the booking form otherwise</div></div></div>';
+  html += '<div class="insight-grid"><div><div class="ibar-title">Assessment close rate</div><div class="ibar-sub">Share of assessed brands that signed</div>';
+  html += ibars(known(I.byRevenue), 'rate', pct, function(r) { return r.closed + ' of ' + r.n + ' assessed'; }, 'n', 10) + '</div>';
+  html += '<div><div class="ibar-title">D1 to assessment</div><div class="ibar-sub">Share of net new D1s that went on to an assessment</div>';
+  html += ibars(known(I.d1ByRevenue), 'toAssess', pct, function(r) { return r.assessed + ' of ' + r.d1 + ' D1s'; }, 'd1', 20) + '</div></div>';
+  html += '<div style="margin-top:26px"><div class="ibar-title">Average first-month deal size</div><div class="ibar-sub">Among brands that closed</div>';
+  html += ibars(known(I.byRevenue), 'avgDeal', fmtD, function(r) { return r.closed + ' deals'; }, 'closed', 4) + '</div>';
+  html += takeaway(I.t.revenue, I.t.revenueNext) + '</div>';
+
+  // 3. SOURCE
+  html += '<div class="section"><div class="eyebrow">03 · Source</div>';
+  html += '<div class="section-header"><div><div class="section-title">Assessment close rate by where the brand came from</div><div class="section-subtitle">July through November only (' + I.src_n + ' brands), the months where every assessment has a source you confirmed</div></div></div>';
+  var src = I.bySource.filter(function(r) { return r.n >= 4; }).slice().sort(function(a, b) { return b.rate - a.rate; });
+  html += ibars(src, 'rate', pct, function(r) { return r.closed + ' of ' + r.n + ' assessed'; }, 'n', 10);
+  html += takeaway(I.t.source, I.t.sourceNext) + '</div>';
+
+  // 4. SPEED
+  html += '<div class="section"><div class="eyebrow">04 · Speed to close</div>';
+  html += '<div class="section-header"><div><div class="section-title">Deals close fast or they mostly do not close</div><div class="section-subtitle">Months between the assessment and the signed deal, for the ' + I.lag_n + ' brands that closed</div></div></div>';
+  html += ibars(I.lag, 'pct', pct, function(r) { return r.n + ' deals'; });
+  html += '<div style="margin-top:26px">' + cohortTable(I.cohorts) + '</div>';
+  html += takeaway(I.t.speed, I.t.speedNext) + '</div>';
+
+  // 5. COMPANY AGE
+  html += '<div class="section"><div class="eyebrow">05 · Company age</div>';
+  html += '<div class="section-header"><div><div class="section-title">Close rate by years in business</div><div class="section-subtitle">Founding year researched per brand. Verified for ' + I.age_known + ' of ' + I.cohort_n + ' so far, so treat this one as preliminary.</div></div></div>';
+  html += ibars(known(I.byAge), 'rate', pct, function(r) { return r.closed + ' of ' + r.n + ' assessed'; }, 'n', 20);
+  html += takeaway(I.t.age, I.t.ageNext) + '</div>';
+
+  html += '<div class="note-banner"><strong>How this was built:</strong> ' + I.t.method + '</div>';
+  html += '</div>';
   return html;
 }
 
 // ===== RENDER YTD TAB =====
 function renderYTDTab() {
   var ytd = {
-    metaSpend: 114767.31,
-    googleSpend: 6194,
+    metaSpend: 132143.51,
+    googleSpend: 6688,
     totalDeals: 96,
     totalRevenue: 607750,
     avgDeal: 6331,
@@ -3213,7 +2919,12 @@ function renderYTDTab() {
       { name: "Stoic Physique", source: "Next Level Leads", amount: 4000, month: "Oct" },
       { name: "Century 1st", source: "Organic", amount: 3900, month: "Oct" },
       { name: "Stacked Media", source: "Personal Relationship", amount: 4000, month: "Apr" },
-      { name: "Wooden Hill Brewing Company", source: "Referral", amount: 2900, month: "Aug" }
+      { name: "Wooden Hill Brewing Company", source: "Referral", amount: 2900, month: "Aug" },
+      { name: "White & Warren", source: "Hampton", amount: 12500, month: "Nov" },
+      { name: "NOA Jewelry", source: "Meta", amount: 7900, month: "Nov" },
+      { name: "Hytz", source: "Organic", amount: 4900, month: "Nov" },
+      { name: "Superstratum Labs", source: "Next Level Leads", amount: 4900, month: "Nov" },
+      { name: "Danarys NYC", source: "Meta", amount: 3900, month: "Nov" }
     ],
     monthlyDeals: [
       { month: "Jan", deals: 8, revenue: 57200 },
@@ -3230,13 +2941,22 @@ function renderYTDTab() {
   };
 
   // Build deals-by-source lookup for dropdowns
+  (function() {
+    var by = {}, order = [];
+    ytd.allDeals.forEach(function(d) { if (!by[d.source]) { by[d.source] = { source: d.source, deals: 0, revenue: 0 }; order.push(d.source); } by[d.source].deals++; by[d.source].revenue += d.amount; });
+    ytd.bySource = order.map(function(k) { var x = by[k]; x.avgDeal = Math.round(x.revenue / x.deals); return x; }).sort(function(a, b) { return b.revenue - a.revenue; });
+    ytd.totalDeals = ytd.allDeals.length;
+    ytd.totalRevenue = ytd.allDeals.reduce(function(t, d) { return t + d.amount; }, 0);
+    ytd.avgDeal = Math.round(ytd.totalRevenue / ytd.totalDeals);
+    window.YTD_BY_SOURCE = ytd.bySource;
+  })();
   var dealsBySource = {};
   ytd.allDeals.forEach(function(deal) {
     if (!dealsBySource[deal.source]) dealsBySource[deal.source] = [];
     dealsBySource[deal.source].push(deal);
   });
 
-  var meta = ytd.bySource[0]; // Meta
+  var meta = ytd.bySource.find(function(s){return s.source==="Meta"});
   var gDeals = ytd.bySource.find(function(s){return s.source==="Google"});
 
   var html = '';
@@ -3247,7 +2967,7 @@ function renderYTDTab() {
   html += '<div class="hero-content">';
   html += '<div class="badge">YEAR-TO-DATE</div>';
   html += '<h1>2026 Year-to-Date <span>Performance</span></h1>';
-  html += '<p class="hero-subtitle">January through October 2026</p>';
+  html += '<p class="hero-subtitle">January through November 2026</p>';
   html += '<div class="hero-stats" style="grid-template-columns:repeat(4,1fr)">';
 
   // Card 1: Deals + Revenue combined
@@ -3279,11 +2999,11 @@ function renderYTDTab() {
 
   // MAIN
   html += '<div class="main">';
-  html += '<div class="note-banner"><strong>Year-to-Date:</strong> Covers January through October 2026. Revenue counts new deals only and excludes $2,750 of August expansion revenue from the Zapz upsell. Cost per meeting and CAC metrics will be added after data validation and tracker cleanup.</div>';
+  html += '<div class="note-banner"><strong>Year-to-Date:</strong> Covers January through November 2026. Revenue counts new deals only and excludes $2,750 of August expansion revenue from the Zapz upsell.</div>';
 
   // DEALS BY SOURCE TABLE with dropdowns
   html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon green">&#128176;</div><div><div class="section-title">Deals and Revenue by Source</div><div class="section-subtitle">96 deals closed YTD across 13 sources</div></div></div>';
+  html += '<div class="section-header"><div class="section-icon green">&#128176;</div><div><div class="section-title">Deals and Revenue by Source</div><div class="section-subtitle">' + ytd.totalDeals + ' deals closed YTD across ' + ytd.bySource.length + ' sources</div></div></div>';
   html += '<table class="source-table"><thead><tr><th>Source</th><th class="right">Deals</th><th class="right">Revenue</th><th class="right">Avg Deal</th><th></th></tr></thead><tbody>';
   ytd.bySource.forEach(function(s) {
     var barW = Math.round(s.revenue / 140400 * 100);
@@ -3309,255 +3029,30 @@ function renderYTDTab() {
   html += '<div style="text-align:right"><span>Overall Avg Deal Size</span><br><strong style="font-size:20px">' + fmtD(ytd.avgDeal) + '</strong></div>';
   html += '</div></div>';
 
-  // CHARTS: Monthly deals trend + Revenue by source (doughnut)
-  html += '<div class="two-col">';
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon blue">&#128200;</div><div><div class="section-title">Monthly Deals and Revenue</div><div class="section-subtitle">Jan - Oct 2026</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-ytd-monthly"></canvas></div>';
-  html += '</div>';
-
-  html += '<div class="section">';
-  html += '<div class="section-header"><div class="section-icon purple">&#127942;</div><div><div class="section-title">Revenue by Source</div><div class="section-subtitle">Share of YTD revenue</div></div></div>';
-  html += '<div class="chart-container-tall"><canvas id="chart-ytd-source-pie"></canvas></div>';
-  html += '</div>';
-  html += '</div>';
-
-  // COMING SOON
-  html += '<div style="margin-top:12px;padding:16px 20px;background:var(--bg-light);border-radius:12px;border:1px dashed var(--card-border);color:var(--text-secondary);font-size:13px">';
-  html += '<strong>Coming soon:</strong> Cost per meeting by source, CAC by source, YTD booked/showed/show rate, assessment close rate. Pending data validation and tracker cleanup.';
-  html += '</div>';
+  // CHANNEL EFFICIENCY (computed from monthly tabs)
+  html += '<div class="section"><div class="eyebrow">Channel efficiency</div>';
+  html += '<div class="section-header"><div><div class="section-title">Cost per D1, cost per deal and show rate by channel</div><div class="section-subtitle">March through November 2026, the months this scorecard covers</div></div></div>';
+  html += channelTable(monthOrder, false);
+  html += '<p class="fine">Assessments are verified hosted assessments from August onward. March through July use the earlier closed-on-assessment basis and run higher.</p></div>';
+  html += '<div class="section"><div class="eyebrow">Revenue mix</div>';
+  html += '<div class="section-header"><div><div class="section-title">Revenue by source</div><div class="section-subtitle">Share of year-to-date Month 1 contract revenue</div></div></div>';
+  html += '<div class="chart-container-tall"><canvas id="chart-ytd-source-pie"></canvas></div></div>';
 
   html += '</div>'; // end main
   return html;
 }
 
 function createYTDCharts() {
-  var fontOpts = { family: 'Inter', size: 11 };
-  var gridOpts = { color: 'rgba(25,30,40,0.06)' };
-  var labels = ["Jan '26","Feb '26","Mar '26","Apr '26","May '26","Jun '26","Jul '26","Aug '26","Sep '26","Oct '26"];
-
-  // Monthly deals + revenue
-  var ctx1 = document.getElementById('chart-ytd-monthly');
-  if (ctx1) {
-    activeCharts['ytd-monthly'] = new Chart(ctx1, {
-      type: 'bar',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Deals', data: [8,11,11,8,10,7,11,8,6,16], backgroundColor: 'rgba(40,200,64,0.7)', borderColor: '#28c840', borderWidth: 1, yAxisID: 'y', borderRadius: 4 },
-          { label: 'Revenue', data: [57200,79500,66200,57300,62800,51400,64500,49250,37100,89400], type: 'line', borderColor: '#2483C4', backgroundColor: 'rgba(36,131,196,0.1)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#2483C4', yAxisID: 'y1' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 16 } } },
-        scales: {
-          x: { grid: gridOpts, ticks: { font: fontOpts } },
-          y: { type: 'linear', position: 'left', grid: gridOpts, ticks: { font: fontOpts }, beginAtZero: true, title: { display: true, text: 'Deals', font: fontOpts } },
-          y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { font: fontOpts, callback: function(v) { return '$' + (v/1000) + 'K'; } }, title: { display: true, text: 'Revenue', font: fontOpts } }
-        }
-      }
-    });
-  }
-
-  // Revenue by source doughnut
   var ctx2 = document.getElementById('chart-ytd-source-pie');
-  if (ctx2) {
-    activeCharts['ytd-source-pie'] = new Chart(ctx2, {
-      type: 'doughnut',
-      data: {
-        labels: ['Meta', 'Organic', 'Hampton', 'Referral', 'No UTM', 'Cold Outreach', 'Google', 'Ikoni', 'Personal', 'BOA', 'Wolfscale', 'Deal Force', 'NLL'],
-        datasets: [{
-          data: [238350, 59600, 56900, 47900, 41500, 31100, 29800, 29200, 24900, 22700, 16300, 5500, 4000],
-          backgroundColor: ['#2483C4', '#28c840', '#9ca3af', '#febc2e', '#6366f1', '#ff5f57', '#f472b6', '#8b5cf6', '#14b8a6', '#f59e0b', '#06b6d4', '#a855f7', '#10b981'],
-          borderWidth: 2, borderColor: '#ffffff'
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, cutout: '50%',
-        plugins: {
-          legend: { position: 'right', labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 10 } },
-          tooltip: { callbacks: { label: function(ctx) { return ctx.label + ': $' + ctx.parsed.toLocaleString() + ' (' + Math.round(ctx.parsed/4320) + '%)'; } } }
-        }
-      }
-    });
-  }
-
-}
-
-// ===== CHART CREATION FUNCTIONS =====
-function createOutcomeChart(key) {
-  var d = months[key];
-  var ctx = document.getElementById('chart-outcomes-' + key);
-  if (!ctx) return;
-  var total = d.outcomes.closed + d.outcomes.notICP + d.outcomes.noShow + d.outcomes.pending;
-  activeCharts['outcomes-' + key] = new Chart(ctx, {
+  if (!ctx2 || !window.YTD_BY_SOURCE || typeof Chart === 'undefined') return;
+  var pal = ['#2483c4', '#00ACE9', '#191e28', '#546787', '#abe5fa', '#1c6ea8', '#7c5cf6', '#12a150', '#d98a00', '#e5484d', '#8fa3bf', '#cae8f2', '#4d5b72', '#b3206a'];
+  activeCharts['ytd-source-pie'] = new Chart(ctx2, {
     type: 'doughnut',
-    data: {
-      labels: ['Assessment Closed (' + d.outcomes.closed + ')', 'Not ICP (' + d.outcomes.notICP + ')', 'No-Show (' + d.outcomes.noShow + ')', 'Pending (' + d.outcomes.pending + ')'],
-      datasets: [{
-        data: [d.outcomes.closed, d.outcomes.notICP, d.outcomes.noShow, d.outcomes.pending],
-        backgroundColor: ['#28c840', '#ff5f57', '#febc2e', '#9ca3af'],
-        borderWidth: 2,
-        borderColor: '#ffffff'
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      cutout: '55%',
-      plugins: {
-        legend: {
-          position: 'bottom',
-          labels: { padding: 16, usePointStyle: true, pointStyle: 'circle', font: { family: 'Inter', size: 12 } }
-        }
-      }
-    }
+    data: { labels: YTD_BY_SOURCE.map(function(x) { return x.source; }), datasets: [{ data: YTD_BY_SOURCE.map(function(x) { return x.revenue; }), backgroundColor: pal, borderWidth: 2, borderColor: '#ffffff' }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '58%',
+      plugins: { legend: { position: 'right', labels: { usePointStyle: true, pointStyle: 'circle', padding: 14, font: { family: 'Montserrat', size: 12, weight: '600' } } },
+        tooltip: { callbacks: { label: function(c) { return c.label + ': $' + c.parsed.toLocaleString(); } } } } }
   });
-}
-
-function createL90Charts() {
-  var labels = ["Aug '26", "Sep '26", "Oct '26"];
-  var fontOpts = { family: 'Inter', size: 11 };
-  var gridOpts = { color: 'rgba(25,30,40,0.06)' };
-
-  // Pipeline Trend
-  var ctx1 = document.getElementById('chart-pipeline-trend');
-  if (ctx1) {
-    activeCharts['l90-pipeline'] = new Chart(ctx1, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Booked', data: [52,70,72], borderColor: '#00aae9', backgroundColor: 'rgba(0,170,233,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#00aae9' },
-          { label: 'Showed', data: [37,53,57], borderColor: '#2483C4', backgroundColor: 'rgba(36,131,196,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#2483C4' },
-          { label: 'Assessments', data: [20,27,33], borderColor: '#febc2e', backgroundColor: 'rgba(254,188,46,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#febc2e' },
-          { label: 'Deals', data: [8,6,16], borderColor: '#28c840', backgroundColor: 'rgba(40,200,64,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#28c840' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
-          tooltip: { titleFont: fontOpts, bodyFont: fontOpts }
-        },
-        scales: {
-          x: { grid: gridOpts, ticks: { font: fontOpts } },
-          y: { grid: gridOpts, ticks: { font: fontOpts }, beginAtZero: true }
-        }
-      }
-    });
-  }
-
-  // Revenue Trend
-  var ctx2 = document.getElementById('chart-revenue-trend');
-  if (ctx2) {
-    activeCharts['l90-revenue'] = new Chart(ctx2, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Revenue', data: [52000,37100,89400], borderColor: '#28c840', backgroundColor: 'rgba(40,200,64,0.1)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#28c840', yAxisID: 'y' },
-          { label: 'Avg Deal', data: [6156,6183,5588], borderColor: '#2483C4', backgroundColor: 'rgba(36,131,196,0.1)', fill: false, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#2483C4', borderDash: [5,3], yAxisID: 'y1' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
-          tooltip: { titleFont: fontOpts, bodyFont: fontOpts, callbacks: { label: function(ctx) { return ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString(); } } }
-        },
-        scales: {
-          x: { grid: gridOpts, ticks: { font: fontOpts } },
-          y: { type: 'linear', position: 'left', grid: gridOpts, ticks: { font: fontOpts, callback: function(v) { return '$' + (v/1000) + 'K'; } }, beginAtZero: false },
-          y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { font: fontOpts, callback: function(v) { return '$' + v.toLocaleString(); } }, beginAtZero: false }
-        }
-      }
-    });
-  }
-
-  // Efficiency Metrics
-  var ctx3 = document.getElementById('chart-efficiency-trend');
-  if (ctx3) {
-    activeCharts['l90-efficiency'] = new Chart(ctx3, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Show Rate', data: [71.2,75.7,79.2], borderColor: '#2483C4', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#2483C4', fill: false },
-          { label: 'Showed-to-Assess', data: [54.1,50.9,57.9], borderColor: '#28c840', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#28c840', fill: false },
-          { label: 'Assess Close Rate', data: [40.0,22.2,48.5], borderColor: '#febc2e', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#febc2e', fill: false, borderDash: [3,3] },
-          { label: 'No-Show Rate', data: [28.8,24.3,20.8], borderColor: '#ff5f57', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#ff5f57', fill: false, borderDash: [5,3] }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
-          tooltip: { titleFont: fontOpts, bodyFont: fontOpts, callbacks: { label: function(ctx) { return ctx.dataset.label + ': ' + ctx.parsed.y + '%'; } } }
-        },
-        scales: {
-          x: { grid: gridOpts, ticks: { font: fontOpts } },
-          y: { grid: gridOpts, ticks: { font: fontOpts, callback: function(v) { return v + '%'; } }, min: 0, max: 100 }
-        }
-      }
-    });
-  }
-
-  // Cost Metrics
-  var ctx4 = document.getElementById('chart-cost-trend');
-  if (ctx4) {
-    activeCharts['l90-cost'] = new Chart(ctx4, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Total Investment', data: [25608.46,25759.43,20470.37], borderColor: '#febc2e', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#febc2e', fill: false, yAxisID: 'y' },
-          { label: 'Blended CAC', data: [3201,4293,1279], borderColor: '#ff5f57', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#ff5f57', fill: false, yAxisID: 'y1' },
-          { label: 'Cost/Booked', data: [492.47,367.99,284.31], borderColor: '#00aae9', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#00aae9', fill: false, borderDash: [5,3], yAxisID: 'y1' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
-          tooltip: { titleFont: fontOpts, bodyFont: fontOpts, callbacks: { label: function(ctx) { return ctx.dataset.label + ': $' + Math.round(ctx.parsed.y).toLocaleString(); } } }
-        },
-        scales: {
-          x: { grid: gridOpts, ticks: { font: fontOpts } },
-          y: { type: 'linear', position: 'left', grid: gridOpts, ticks: { font: fontOpts, callback: function(v) { return '$' + (v/1000).toFixed(1) + 'K'; } } },
-          y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { font: fontOpts, callback: function(v) { return '$' + v.toLocaleString(); } } }
-        }
-      }
-    });
-  }
-
-  // Typeform Trend
-  var ctx5 = document.getElementById('chart-typeform-trend');
-  if (ctx5) {
-    activeCharts['l90-typeform'] = new Chart(ctx5, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Views', data: [1130,363,342], borderColor: '#2483C4', backgroundColor: 'rgba(36,131,196,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#2483C4' },
-          { label: 'Starts', data: [372,176,161], borderColor: '#00aae9', backgroundColor: 'rgba(0,170,233,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#00aae9' },
-          { label: 'Submissions', data: [131,71,64], borderColor: '#28c840', backgroundColor: 'rgba(40,200,64,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#28c840' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: fontOpts, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
-          tooltip: { titleFont: fontOpts, bodyFont: fontOpts }
-        },
-        scales: {
-          x: { grid: gridOpts, ticks: { font: fontOpts } },
-          y: { grid: gridOpts, ticks: { font: fontOpts }, beginAtZero: true }
-        }
-      }
-    });
-  }
 }
 
 // ===== TAB SWITCHING =====
@@ -3578,26 +3073,14 @@ function switchTab(tabId) {
 
   // Render content if not yet rendered
   if (!tabEl.dataset.rendered) {
-    if (tabId === 'l90') {
-      tabEl.innerHTML = renderL90Tab();
-    } else if (tabId === 'ytd') {
-      tabEl.innerHTML = renderYTDTab();
-    } else {
-      tabEl.innerHTML = renderMonthTab(tabId);
-    }
+    if (tabId === 'l90') tabEl.innerHTML = renderL90Tab();
+    else if (tabId === 'ytd') tabEl.innerHTML = renderYTDTab();
+    else if (tabId === 'insights') tabEl.innerHTML = renderInsightsTab();
+    else tabEl.innerHTML = renderMonthTab(tabId);
     tabEl.dataset.rendered = '1';
   }
-
   tabEl.classList.add('active');
-
-  // Create charts for active tab
-  if (tabId === 'l90') {
-    createL90Charts();
-  } else if (tabId === 'ytd') {
-    createYTDCharts();
-  } else {
-    createOutcomeChart(tabId);
-  }
+  if (tabId === 'ytd') createYTDCharts();
 
   // Update URL hash
   history.replaceState(null, '', '#' + tabId);
@@ -3612,16 +3095,15 @@ document.getElementById('tab-select').addEventListener('change', function() {
 });
 
 // Default tab from hash or latest month
-var initialTab = window.location.hash.replace('#', '') || 'oct';
-if (!['mar','apr','may','jun','jul','aug','sep','oct','l90','ytd'].includes(initialTab)) initialTab = 'oct';
+var TABS = monthOrder.concat(['l90', 'ytd', 'insights']);
+var initialTab = window.location.hash.replace('#', '') || 'nov';
+if (TABS.indexOf(initialTab) < 0) initialTab = 'nov';
 switchTab(initialTab);
 
 // Handle hash changes
 window.addEventListener('hashchange', function() {
   var tab = window.location.hash.replace('#', '');
-  if (['mar','apr','may','jun','jul','aug','sep','oct','l90','ytd'].includes(tab)) {
-    switchTab(tab);
-  }
+  if (TABS.indexOf(tab) >= 0) switchTab(tab);
 });
 </script>
 </body>
