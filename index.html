@@ -2746,7 +2746,7 @@ function renderInsightsTab() {
   html += '<div class="hero"><div class="hero-content">';
   html += '<div class="badge">2026 Insights</div>';
   html += '<h1>Who actually closes, <span>and where we lose them</span></h1>';
-  html += '<p class="hero-subtitle">Every brand assessed in 2026, followed through to a signed deal and cut by ad spend, revenue, source, company age and speed.</p>';
+  html += '<p class="hero-subtitle">Every brand assessed in 2026, followed through to a signed deal and cut by ad spend, revenue, company age and speed.</p>';
   html += '<div class="hero-stats">';
   html += '<div class="hero-stat"><div class="hero-stat-value">' + I.cohort_n + '</div><div class="hero-stat-label">Brands assessed in 2026</div></div>';
   html += '<div class="hero-stat"><div class="hero-stat-value green">' + I.cohort_closed + '</div><div class="hero-stat-label">Have closed so far</div></div>';
@@ -2775,22 +2775,15 @@ function renderInsightsTab() {
   html += ibars(known(I.byRevenue), 'avgDeal', fmtD, function(r) { return r.closed + ' deals'; }, 'closed', 4) + '</div>';
   html += takeaway(I.t.revenue, I.t.revenueNext) + '</div>';
 
-  // 3. SOURCE
-  html += '<div class="section"><div class="eyebrow">03 · Source</div>';
-  html += '<div class="section-header"><div><div class="section-title">Assessment close rate by where the brand came from</div><div class="section-subtitle">July through November only (' + I.src_n + ' brands), the months where every assessment has a source you confirmed</div></div></div>';
-  var src = I.bySource.filter(function(r) { return r.n >= 4; }).slice().sort(function(a, b) { return b.rate - a.rate; });
-  html += ibars(src, 'rate', pct, function(r) { return r.closed + ' of ' + r.n + ' assessed'; }, 'n', 10);
-  html += takeaway(I.t.source, I.t.sourceNext) + '</div>';
-
   // 4. SPEED
-  html += '<div class="section"><div class="eyebrow">04 · Speed to close</div>';
+  html += '<div class="section"><div class="eyebrow">03 · Speed to close</div>';
   html += '<div class="section-header"><div><div class="section-title">Deals close fast or they mostly do not close</div><div class="section-subtitle">Months between the assessment and the signed deal, for the ' + I.lag_n + ' brands that closed</div></div></div>';
   html += ibars(I.lag, 'pct', pct, function(r) { return r.n + ' deals'; });
   html += '<div style="margin-top:26px">' + cohortTable(I.cohorts) + '</div>';
   html += takeaway(I.t.speed, I.t.speedNext) + '</div>';
 
   // 5. COMPANY AGE
-  html += '<div class="section"><div class="eyebrow">05 · Company age</div>';
+  html += '<div class="section"><div class="eyebrow">04 · Company age</div>';
   html += '<div class="section-header"><div><div class="section-title">Close rate by years in business</div><div class="section-subtitle">Founding year researched per brand. Verified for ' + I.age_known + ' of ' + I.cohort_n + ' so far, so treat this one as preliminary.</div></div></div>';
   html += ibars(known(I.byAge), 'rate', pct, function(r) { return r.closed + ' of ' + r.n + ' assessed'; }, 'n', 20);
   html += takeaway(I.t.age, I.t.ageNext) + '</div>';
