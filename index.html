@@ -491,7 +491,7 @@ const months = {
           { label: "Cost Per Call", value: "$300" },
           { label: "Billable Calls", value: "5" },
           { label: "April Total", value: "$3,000" },
-          { label: "Booked / Showed", value: "15 / 5" },
+          { label: "Booked / Showed", value: "15 / 13" },
           { label: "April Assessments", value: "4" },
           { label: "April Deals", value: "0" },
           { label: "March Total", value: "$2,700", style: "color: var(--text-muted)" },
@@ -559,7 +559,7 @@ const months = {
       },
       {
         name: "NuOpp", tagClass: "cold", booked: 2, showed: 2,
-        costPerBooked: "$500.00", total: 1000.00, momPct: null, momClass: null,
+        costPerBooked: "$0.00", total: 0.00, momPct: null, momClass: null,
         details: [
           { label: "Rate Per Call", value: "$500/call" },
           { label: "April Calls", value: "2" },
@@ -567,7 +567,7 @@ const months = {
           { label: "April Assessments", value: "0" },
           { label: "April Deals", value: "0" }
         ],
-        footnote: "Prepaid from $2,500 setup fee at $500/call. 2 calls in April. March: $0 (0 calls)."
+        footnote: "No April charge. The 2 April calls were drawn from the $2,500 prepaid in March at $500/call."
       },
       {
         name: "Hampton", tagClass: "hampton", booked: "-", showed: "-",
@@ -635,7 +635,8 @@ const months = {
       { source: "NuOpp", tagClass: "cold", booked: 2, noShows: 0, rate: "0%" },
       { source: "Board of Advisors", tagClass: "hampton", booked: 2, noShows: 0, rate: "0%" },
       { source: "Google", tagClass: "google", booked: 1, noShows: 0, rate: "0%" },
-      { source: "Other (Unknown/Email/Showcase)", tagClass: "other", booked: 6, noShows: 0, rate: "0%" }
+      { source: "Unknown / Blank", tagClass: "other", booked: 4, noShows: 0, rate: "0%" },
+      { source: "Email / Showcase", tagClass: "other", booked: 2, noShows: 0, rate: "0%" }
     ],
     noShowSummary: "Lead Gen Partners: 3 of 26 (11.5%)",
     cacByChannel: [
@@ -826,7 +827,7 @@ const months = {
       { source: "Unknown / Blank", tagClass: "other", booked: 6, showed: 5, share: 7.5 },
       { source: "Organic", tagClass: "organic", booked: 5, showed: 4, share: 6.3 },
       { source: "Wolfscale", tagClass: "cold", booked: 5, showed: 4, share: 6.3 },
-      { source: "Email / Showcase", tagClass: "other", booked: 4, showed: 4, share: 5.0 },
+      { source: "Email / Showcase", tagClass: "other", booked: 4, showed: 3, share: 5.0 },
       { source: "Ikoni Digital", tagClass: "cold", booked: 3, showed: 3, share: 3.8 },
       { source: "Board of Advisors", tagClass: "hampton", booked: 3, showed: 3, share: 3.8 },
       { source: "Google", tagClass: "google", booked: 3, showed: 2, share: 3.8 },
@@ -1124,13 +1125,13 @@ const months = {
           { label: "Additional Meetings", value: "2 at $300/call" },
           { label: "July Total (finalized)", value: "$2,100" },
           { label: "Billable Meetings", value: "4" },
-          { label: "New July Leads", value: "7 booked / 4 showed" },
+          { label: "Invoice basis", value: "7 new leads / 4 billable meetings" },
           { label: "July Assessments", value: "2" },
           { label: "July Deals", value: "0" },
           { label: "June Total", value: "$3,000", style: "color: var(--text-muted)" },
           { label: "MoM Change", value: "-30.0%", style: "color: var(--success)" }
         ],
-        footnote: "Finalized with Lisa. $1,500 base includes 2 meetings + 2 additional at $300/call. 7 new leads, 4 billable meetings. No deals closed."
+        footnote: "Finalized with Lisa. $1,500 base includes 2 meetings + 2 additional at $300/call. Invoice settled on 7 new leads and 4 billable meetings. The Booked and Showed columns use the Booked Calls tracker, which credits Cold Outreach with 8 D1s booked and 5 showed. No deals closed."
       },
       {
         name: "Wolfscale", tagClass: "cold", booked: 11, showed: 6,
@@ -1138,13 +1139,13 @@ const months = {
         details: [
           { label: "July Total (finalized)", value: "$1,995.00" },
           { label: "Billable Meetings", value: "6" },
-          { label: "New July Leads", value: "11 booked / 6 showed" },
+          { label: "Invoice basis", value: "11 new leads / 6 billable meetings" },
           { label: "July Assessments", value: "4" },
           { label: "July Deals", value: "0" },
           { label: "June Total", value: "$2,585.00", style: "color: var(--text-muted)" },
           { label: "MoM Change", value: "-22.8%", style: "color: var(--success)" }
         ],
-        footnote: "Finalized with Lisa. 11 new leads generated, 6 billable meetings. 4 assessments but no deals closed."
+        footnote: "Finalized with Lisa. Invoice settled on 11 new leads and 6 billable meetings. The Booked and Showed columns use the Booked Calls tracker, which credits Wolfscale with 12 D1s booked and 7 showed. 4 assessments but no deals closed."
       },
       {
         name: "Ikoni Digital", tagClass: "cold", booked: 5, showed: 3,
@@ -2220,7 +2221,7 @@ function sourceTagClass(source) {
   var s = source.toLowerCase();
   if (s.includes('meta')) return 'meta';
   if (s.includes('cold')) return 'cold';
-  if (s.includes('organic') || s.includes('unknown') || s === 'n/a') return 'organic';
+  if (s.includes('organic')) return 'organic';
   if (s.includes('google')) return 'google';
   if (s.includes('referral') || s.includes('personal')) return 'referral';
   if (s.includes('hampton')) return 'hampton';
@@ -2574,15 +2575,78 @@ const INSIGHTS = {"cohort_n": 253, "cohort_closed": 71, "cohort_rate": 28.1, "by
 var L90_KEYS = ['sep', 'oct', 'nov'];
 var L90_LABELS = ['Sep', 'Oct', 'Nov'];
 var HOSTED_KEYS = ['aug', 'sep', 'oct', 'nov'];
-var CH_ALIAS = {
-  'Meta Ads': 'Meta', 'Google Ads': 'Google', 'Cold Outreach (COS)': 'Cold Outreach',
-  'Organic / Other': 'Organic / Unattributed', 'Organic': 'Organic / Unattributed', 'Unattributed': 'Organic / Unattributed',
-  'IG / Organic': 'Organic / Unattributed', 'Organic/N/A': 'Organic / Unattributed', 'N/A': 'Organic / Unattributed',
-  'No UTM': 'Organic / Unattributed', 'UI Website': 'Organic / Unattributed', 'Email': 'Organic / Unattributed',
-  'Personal Referral': 'Referral', 'Personal Connection': 'Personal Relationship'
+var CH_ALIAS = { 'Meta Ads': 'Meta', 'Google Ads': 'Google', 'Cold Outreach (COS)': 'Cold Outreach' };
+// One name per channel, used by every table on every tab.
+var OWNED = 'Email / Showcase / Website';
+var NOT_SPLIT = 'Organic or Unattributed (not split)';
+var SRC_CANON = {
+  'Unknown / Blank': 'Unattributed', 'Unknown': 'Unattributed', 'N/A': 'Unattributed', 'No UTM': 'Unattributed',
+  'IG / Organic': 'Organic',
+  'Email / Other': OWNED, 'Email / Showcase': OWNED, 'Email': OWNED, 'Showcase': OWNED, 'UM Footer': OWNED, 'UI Website': OWNED,
+  'Personal Referral': 'Personal Relationship', 'Personal Connection': 'Personal Relationship',
+  'Organic/Unknown': NOT_SPLIT
 };
+function canonSrc(n) { return SRC_CANON[n] || n; }
+function chName(n) { return canonSrc(CH_ALIAS[n] || n); }
+function rate1(n, d) { return d ? (n / d * 100).toFixed(1) + '%' : '-'; }
+(function normalizeMonths() {
+  monthOrder.forEach(function(k) {
+    var m = months[k], mon = m.label.split(' ')[0], hosted = HOSTED_KEYS.indexOf(k) >= 0;
+    function mergeRows(rows, numKeys, after) {
+      var seen = {}, out = [];
+      (rows || []).forEach(function(r) {
+        var n = canonSrc(r.source);
+        if (seen[n]) { numKeys.forEach(function(f) { seen[n][f] += r[f]; }); seen[n]._merged = true; }
+        else { if (n !== r.source) { r.source = n; r.tagClass = (n === 'Organic') ? 'organic' : (n === 'Personal Relationship' ? 'referral' : 'other'); } seen[n] = r; out.push(r); }
+      });
+      out.forEach(function(r) { if (r._merged) after(r); delete r._merged; });
+      return out;
+    }
+    m.bookedBySource = mergeRows(m.bookedBySource, ['booked', 'showed'], function(r) { r.share = Math.round(r.booked / m.booked * 1000) / 10; });
+    m.noShowBySource = mergeRows(m.noShowBySource, ['booked', 'noShows'], function(r) { r.rate = r.noShows ? rate1(r.noShows, r.booked) : '0%'; });
+    var ab = {}; Object.keys(m.assessBySource || {}).forEach(function(s) { var n = canonSrc(s); ab[n] = (ab[n] || 0) + m.assessBySource[s]; });
+    m.assessBySource = ab;
+    if (m.assessmentNames) { var an = {}; Object.keys(m.assessmentNames).forEach(function(s) { var n = canonSrc(s); an[n] = (an[n] || []).concat(m.assessmentNames[s]); }); m.assessmentNames = an; }
+    (m.dealsList || []).forEach(function(d) { d.source = canonSrc(d.source); });
+    var bs = {}; m.bookedBySource.forEach(function(r) { bs[r.source] = r; });
+    function freeRow(n) {
+      var b = bs[n] || { booked: 0, showed: 0 }, a = m.assessBySource[n] || 0;
+      var deals = (m.dealsList || []).filter(function(d) { return d.source === n && d.suffix !== ' upsell'; });
+      var aVal = String(a);
+      if (m.assessBySource[NOT_SPLIT] && (n === 'Organic' || n === 'Unattributed')) aVal = 'Not split: ' + m.assessBySource[NOT_SPLIT] + ' combined across Organic and Unattributed';
+      var row = { name: n, tagClass: n === 'Organic' ? 'organic' : 'other', booked: b.booked, showed: b.showed, costPerBooked: '$0.00', total: 0, momPct: null, momClass: null,
+        details: [
+          { label: 'Booked / Showed', value: b.booked + ' / ' + b.showed },
+          { label: 'Show Rate', value: rate1(b.showed, b.booked) },
+          { label: mon + ' Assessments' + (hosted ? ' Hosted' : ''), value: aVal },
+          { label: mon + ' Deals', value: deals.length ? deals.length + ' (' + deals.map(function(d) { return d.name; }).join(', ') + ')' : '0' }
+        ] };
+      if (n === 'Unattributed') row.footnote = b.booked + ' of ' + m.booked + ' D1s booked in ' + mon + ' (' + rate1(b.booked, m.booked) + ') carry no source on the Booked Calls tracker.';
+      if (n === 'Organic') row.footnote = 'Bookings whose source is recorded as organic, including Instagram organic.';
+      if (n === OWNED) row.footnote = 'Bookings from email, the showcase page, and website footer links.';
+      return row;
+    }
+    var rows = [];
+    (m.investDetails || []).forEach(function(x) {
+      if (x.name === 'Organic / Other') {
+        ['Organic', 'Unattributed', OWNED].forEach(function(n) {
+          var has = bs[n] || m.assessBySource[n] || (m.dealsList || []).some(function(d) { return d.source === n; });
+          if (has) rows.push(freeRow(n));
+        });
+        return;
+      }
+      if (SRC_CANON[x.name]) x.name = canonSrc(x.name);
+      var b = bs[chName(x.name)];
+      if (b && (x.booked !== b.booked || x.showed !== b.showed)) {
+        x.booked = b.booked; x.showed = b.showed;
+        if (typeof x.total === 'number' && x.total > 0 && b.booked > 0) x.costPerBooked = fmtDec(x.total / b.booked);
+      }
+      rows.push(x);
+    });
+    m.investDetails = rows;
+  });
+})();
 var CH_ENDED = { 'Wolfscale': 1, 'Cold Outreach': 1, 'Centauri Marketing': 1, 'PR': 1, 'NuOpp': 1 };
-function chName(n) { return CH_ALIAS[n] || n; }
 function rollup(keys) {
   var R = {};
   function g(n) { n = chName(n); if (!R[n]) R[n] = { name: n, spend: 0, booked: 0, showed: 0, assess: 0, deals: 0, rev: 0, pending: false }; return R[n]; }
@@ -2592,9 +2656,8 @@ function rollup(keys) {
       var c = g(x.name);
       if (typeof x.total === 'number') c.spend += x.total;
       if (x.totalDisplay) c.pending = true;
-      if (typeof x.booked === 'number') c.booked += x.booked;
-      if (typeof x.showed === 'number') c.showed += x.showed;
     });
+    (m.bookedBySource || []).forEach(function(x) { var c = g(x.source); c.booked += x.booked; c.showed += x.showed; });
     Object.keys(m.assessBySource || {}).forEach(function(s) { g(s).assess += m.assessBySource[s]; });
     (m.dealsList || []).forEach(function(d) { if (d.suffix === ' upsell') return; var c = g(d.source); c.deals += 1; c.rev += d.amount; });
   });
@@ -2620,11 +2683,11 @@ function channelVerdict(c, blendedCAC) {
   if (c.assess > 0) return ['watch', 'Watch'];
   return ['cut', 'Review'];
 }
-function channelTable(keys, showVerdict) {
+function channelTable(keys, showVerdict, dealsLabel) {
   var rows = rollup(keys).filter(function(c) { return c.spend > 0 || c.booked > 0 || c.assess > 0 || c.deals > 0 || c.pending; });
   var tot = sumMonths(keys);
   rows.sort(function(a, b) { return (b.spend - a.spend) || (b.rev - a.rev) || (b.booked - a.booked); });
-  var h = '<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Channel</th><th class="num">Spend</th><th class="num">D1s</th><th class="num">Show rate</th><th class="num">Cost / D1</th><th class="num">Assessments</th><th class="num">Deals</th><th class="num">Revenue</th><th class="num">CAC</th>' + (showVerdict ? '<th>Read</th>' : '') + '</tr></thead><tbody>';
+  var h = '<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Channel</th><th class="num">Spend</th><th class="num">D1s</th><th class="num">Show rate</th><th class="num">Cost / D1</th><th class="num">Assessments</th><th class="num">' + (dealsLabel || 'Deals') + '</th><th class="num">Revenue</th><th class="num">CAC</th>' + (showVerdict ? '<th>Read</th>' : '') + '</tr></thead><tbody>';
   var anyPending = false;
   rows.forEach(function(c) {
     if (c.pending) anyPending = true;
@@ -2644,10 +2707,12 @@ function channelTable(keys, showVerdict) {
   h += '</tbody></table></div>';
   if (anyPending) h += '<p class="fine">* One or more invoices for this channel are still outstanding and are excluded, so spend and CAC are understated.</p>';
   var gaps = [];
-  if (rs.booked !== tot.booked) gaps.push(rs.booked + ' of ' + tot.booked + ' D1s are allocated to a channel');
-  if (Math.abs(rs.spend - tot.totalInvest) > 0.5) gaps.push('channel spend totals ' + fmtD(Math.round(rs.spend)) + ' against ' + fmtD(Math.round(tot.totalInvest)) + ' in the published monthly totals');
-  if (rs.assess !== tot.assessments) gaps.push(rs.assess + ' of ' + tot.assessments + ' assessments carry a channel');
-  if (gaps.length) h += '<p class="fine">Reconciliation note: the earliest monthly tabs were built before per-channel tracking was complete, so ' + gaps.join('; ') + '.</p>';
+  if (rs.booked !== tot.booked) gaps.push('channel rows total ' + rs.booked + ' D1s booked against ' + tot.booked + ' in the monthly headline figures');
+  if (rs.showed !== tot.showed) gaps.push('channel rows total ' + rs.showed + ' D1s showed against ' + tot.showed + ' in the monthly headline figures');
+  if (Math.abs(rs.spend - tot.totalInvest) > 0.5) gaps.push('channel spend totals ' + fmtD(Math.round(rs.spend)) + ' against ' + fmtD(Math.round(tot.totalInvest)) + ' in the monthly headline figures');
+  if (rs.assess !== tot.assessments) gaps.push('channel rows total ' + rs.assess + ' assessments against ' + tot.assessments + ' in the monthly headline figures');
+  if (rs.deals !== tot.dealCount) gaps.push('channel rows total ' + rs.deals + ' deals against ' + tot.dealCount + ' in the monthly headline figures');
+  if (gaps.length) h += '<p class="fine"><strong>Open reconciliation items:</strong> ' + gaps.join('; ') + '. These come from the March and April tabs and are being confirmed.</p>';
   return h;
 }
 function ibars(rows, valKey, fmtFn, subFn, smallKey, smallMin) {
@@ -2796,8 +2861,8 @@ function renderInsightsTab() {
 // ===== RENDER YTD TAB =====
 function renderYTDTab() {
   var ytd = {
-    metaSpend: 132143.51,
-    googleSpend: 6688,
+    metaSpend: 127216.69,
+    googleSpend: 6468.76,
     totalDeals: 96,
     totalRevenue: 607750,
     avgDeal: 6331,
@@ -2936,12 +3001,22 @@ function renderYTDTab() {
   // Build deals-by-source lookup for dropdowns
   (function() {
     var by = {}, order = [];
-    ytd.allDeals.forEach(function(d) { if (!by[d.source]) { by[d.source] = { source: d.source, deals: 0, revenue: 0 }; order.push(d.source); } by[d.source].deals++; by[d.source].revenue += d.amount; });
+    ytd.allDeals.forEach(function(d) { d.source = canonSrc(d.source); });
+    ytd.allDeals.forEach(function(d) { if (!by[d.source]) { by[d.source] = { source: d.source, deals: 0, revenue: 0, early: 0, tracked: 0 }; order.push(d.source); } by[d.source].deals++; by[d.source].revenue += d.amount; if (d.month === 'Jan' || d.month === 'Feb') by[d.source].early++; else by[d.source].tracked++; });
+    ytd.earlyDeals = ytd.allDeals.filter(function(d) { return d.month === 'Jan' || d.month === 'Feb'; });
+    ytd.earlyRevenue = ytd.earlyDeals.reduce(function(t, d) { return t + d.amount; }, 0);
+    ytd.maxRevenue = 0;
     ytd.bySource = order.map(function(k) { var x = by[k]; x.avgDeal = Math.round(x.revenue / x.deals); return x; }).sort(function(a, b) { return b.revenue - a.revenue; });
     ytd.totalDeals = ytd.allDeals.length;
     ytd.totalRevenue = ytd.allDeals.reduce(function(t, d) { return t + d.amount; }, 0);
     ytd.avgDeal = Math.round(ytd.totalRevenue / ytd.totalDeals);
+    ytd.bySource.forEach(function(x) { if (x.revenue > ytd.maxRevenue) ytd.maxRevenue = x.revenue; });
     window.YTD_BY_SOURCE = ytd.bySource;
+    // Self-check: the Mar to Nov column must equal the channel efficiency table, channel by channel.
+    var ru = {}; rollup(monthOrder).forEach(function(c) { ru[c.name] = c; });
+    ytd.checkFail = [];
+    ytd.bySource.forEach(function(x) { var c = ru[x.source] || { deals: 0 }; if (c.deals !== x.tracked) ytd.checkFail.push(x.source + ' ' + x.tracked + ' vs ' + c.deals); });
+    Object.keys(ru).forEach(function(n) { if (ru[n].deals > 0 && !by[n]) ytd.checkFail.push(n + ' missing from YTD list'); });
   })();
   var dealsBySource = {};
   ytd.allDeals.forEach(function(deal) {
@@ -2978,13 +3053,13 @@ function renderYTDTab() {
   // Card 3: Meta consolidated
   html += '<div class="hero-stat">';
   html += '<div class="hero-stat-value" style="color:var(--cyan-accent)">' + fmtDec(ytd.metaSpend) + ' Meta</div>';
-  html += '<div class="hero-stat-label">' + meta.deals + ' Deals Closed | ' + fmtD(meta.avgDeal) + ' Avg</div>';
+  html += '<div class="hero-stat-label">Jan to Nov spend | ' + meta.deals + ' Deals Closed | ' + fmtD(meta.avgDeal) + ' Avg</div>';
   html += '</div>';
 
   // Card 4: Google consolidated
   html += '<div class="hero-stat">';
   html += '<div class="hero-stat-value" style="color:var(--warning)">' + fmtDec(ytd.googleSpend) + ' Google</div>';
-  html += '<div class="hero-stat-label">' + gDeals.deals + ' Deals Closed | ' + fmtD(gDeals.avgDeal) + ' Avg</div>';
+  html += '<div class="hero-stat-label">Jan to Nov spend | ' + gDeals.deals + ' Deals Closed | ' + fmtD(gDeals.avgDeal) + ' Avg</div>';
   html += '</div>';
 
   html += '</div>';
@@ -2997,19 +3072,21 @@ function renderYTDTab() {
   // DEALS BY SOURCE TABLE with dropdowns
   html += '<div class="section">';
   html += '<div class="section-header"><div class="section-icon green">&#128176;</div><div><div class="section-title">Deals and Revenue by Source</div><div class="section-subtitle">' + ytd.totalDeals + ' deals closed YTD across ' + ytd.bySource.length + ' sources</div></div></div>';
-  html += '<table class="source-table"><thead><tr><th>Source</th><th class="right">Deals</th><th class="right">Revenue</th><th class="right">Avg Deal</th><th></th></tr></thead><tbody>';
+  html += '<table class="source-table"><thead><tr><th>Source</th><th class="right">Deals Jan to Feb</th><th class="right">Deals Mar to Nov</th><th class="right">Total Deals</th><th class="right">Revenue</th><th class="right">Avg Deal</th><th></th></tr></thead><tbody>';
+  if (ytd.checkFail.length) html = html.replace('<div class="main">', '<div class="main"><div class="note-banner" style="border-color:var(--error);color:var(--error)"><strong>Data check failed:</strong> ' + ytd.checkFail.join('; ') + '</div>');
   ytd.bySource.forEach(function(s) {
-    var barW = Math.round(s.revenue / 140400 * 100);
+    var barW = Math.round(s.revenue / ytd.maxRevenue * 100);
     var tagCls = sourceTagClass(s.source);
     var srcDeals = dealsBySource[s.source] || [];
     // Clickable row
     html += '<tr class="invest-row" onclick="toggleDetail(this)" style="cursor:pointer"><td><span class="expand-icon">&#9654;</span> <span class="source-tag ' + tagCls + '">' + s.source + '</span></td>';
+    html += '<td class="right">' + (s.early || '-') + '</td><td class="right">' + (s.tracked || '-') + '</td>';
     html += '<td class="right"><strong>' + s.deals + '</strong></td>';
     html += '<td class="right" style="color:var(--success);font-weight:700">' + fmtD(s.revenue) + '</td>';
     html += '<td class="right">' + fmtD(s.avgDeal) + '</td>';
     html += '<td><div class="bar-container"><div class="bar-fill ' + tagCls + '" style="width:' + barW + '%"></div></div></td></tr>';
     // Detail row with deal names
-    html += '<tr class="invest-detail"><td colspan="5"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 0">';
+    html += '<tr class="invest-detail"><td colspan="7"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 0">';
     srcDeals.forEach(function(d) {
       html += '<span style="padding:4px 10px;background:var(--bg-light);border-radius:6px;font-size:12px;color:var(--text-secondary)">' + d.name + ' <span style="color:var(--text-muted)">(' + fmtD(d.amount) + ', ' + d.month + ')</span></span>';
     });
@@ -3024,8 +3101,9 @@ function renderYTDTab() {
 
   // CHANNEL EFFICIENCY (computed from monthly tabs)
   html += '<div class="section"><div class="eyebrow">Channel efficiency</div>';
-  html += '<div class="section-header"><div><div class="section-title">Cost per D1, cost per deal and show rate by channel</div><div class="section-subtitle">March through November 2026, the months this scorecard covers</div></div></div>';
-  html += channelTable(monthOrder, false);
+  html += '<div class="section-header"><div><div class="section-title">Cost per D1, cost per deal and show rate by channel</div><div class="section-subtitle">March through November 2026 only. Deal counts match the Deals Mar to Nov column in the table above.</div></div></div>';
+  html += channelTable(monthOrder, false, 'Deals Mar to Nov');
+  html += '<p class="fine"><strong>Why this table starts in March:</strong> the ' + ytd.earlyDeals.length + ' deals closed in January and February (' + fmtD(ytd.earlyRevenue) + ') are counted in the year-to-date totals above, but spend and D1s by channel were not tracked on this scorecard until March, so cost per D1 and CAC cannot be calculated for those two months.</p>';
   html += '<p class="fine">Assessments are verified hosted assessments from August onward. March through July use the earlier closed-on-assessment basis and run higher.</p></div>';
   html += '<div class="section"><div class="eyebrow">Revenue mix</div>';
   html += '<div class="section-header"><div><div class="section-title">Revenue by source</div><div class="section-subtitle">Share of year-to-date Month 1 contract revenue</div></div></div>';
